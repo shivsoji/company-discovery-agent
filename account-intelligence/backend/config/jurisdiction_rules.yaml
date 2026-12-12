@@ -1,0 +1,55 @@
+# Jurisdiction rules: country x channel -> allowed / lawful basis / requirements.
+#
+# OWNER: Legal. STATUS: DRAFT, NOT LEGALLY REVIEWED. These encode a working
+# summary for the sandbox. They are not legal advice. Every change needs a Legal
+# sign-off recorded in docs/jurisdiction_notes.md.
+#
+# basis_required:
+#   legitimate_interest  - tenant must have a legitimate-interest assessment (LIA) on file for the country
+#   consent              - a "granted" consent record must exist for the email hash
+#   business_contact     - business contact information outside the regime's scope (no record needed)
+#   opt_out              - lawful unless the person opted out; message must carry an unsubscribe + address
+#   consent_or_published - express consent, or implied by conspicuous publication on the company website
+# Unknown country -> default (most restrictive).
+
+version: 2026-12-draft
+
+default:
+  email: { allowed: true, basis_required: consent, law: "unknown jurisdiction: treated as consent-only" }
+  phone: { allowed: false, basis_required: consent, law: "unknown jurisdiction" }
+
+countries:
+  GB:
+    law: UK GDPR + PECR
+    email: { allowed: true, basis_required: legitimate_interest, requirements: [lia_on_file, opt_out_in_every_message, identify_sender] }
+    phone: { allowed: true, basis_required: legitimate_interest, requirements: [lia_on_file, check_ctps] }
+  IE: &eu_li
+    law: EU GDPR + ePrivacy (national implementation)
+    email: { allowed: true, basis_required: legitimate_interest, requirements: [lia_on_file, role_relevant_message, opt_out_in_every_message] }
+    phone: { allowed: true, basis_required: legitimate_interest, requirements: [lia_on_file] }
+  FR: *eu_li
+  NL: *eu_li
+  DE:
+    law: EU GDPR + UWG §7 (unsolicited B2B email needs consent)
+    email: { allowed: true, basis_required: consent, requirements: [documented_consent] }
+    phone: { allowed: true, basis_required: consent, requirements: [presumed_or_express_consent] }
+  IN:
+    law: Digital Personal Data Protection Act 2023
+    email: { allowed: true, basis_required: consent, requirements: [notice_before_consent, consent_record] }
+    phone: { allowed: true, basis_required: consent, requirements: [consent_record, check_ndnc] }
+  SG:
+    law: PDPA 2012 (business contact information excluded from the main obligations) + DNC
+    email: { allowed: true, basis_required: business_contact, requirements: [business_purpose_only] }
+    phone: { allowed: true, basis_required: business_contact, requirements: [check_dnc_registry] }
+  AE:
+    law: UAE PDPL (Federal Decree-Law 45/2021)
+    email: { allowed: true, basis_required: consent, requirements: [consent_record] }
+    phone: { allowed: true, basis_required: consent, requirements: [consent_record] }
+  US:
+    law: CAN-SPAM (email), TCPA (phone)
+    email: { allowed: true, basis_required: opt_out, requirements: [unsubscribe_link, physical_address, honest_subject] }
+    phone: { allowed: false, basis_required: consent, requirements: [prior_express_consent] }
+  CA:
+    law: CASL
+    email: { allowed: true, basis_required: consent_or_published, requirements: [identify_sender, unsubscribe_mechanism] }
+    phone: { allowed: true, basis_required: consent, requirements: [dncl_check] }

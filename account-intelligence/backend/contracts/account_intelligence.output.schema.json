@@ -1,0 +1,1029 @@
+{
+  "$defs": {
+    "Blocked": {
+      "properties": {
+        "contact_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Contact Id"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "full_name": {
+          "title": "Full Name",
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "personal_email",
+            "non_company_email",
+            "private_phone",
+            "suppressed",
+            "opted_out",
+            "jurisdiction",
+            "unverified_email",
+            "no_business_email"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "contact_id",
+        "full_name",
+        "title",
+        "reason",
+        "detail"
+      ],
+      "title": "Blocked",
+      "type": "object"
+    },
+    "CitationRef": {
+      "properties": {
+        "kind": {
+          "enum": [
+            "chunk",
+            "fact",
+            "contact_source"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "snippet": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Snippet"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "url"
+      ],
+      "title": "CitationRef",
+      "type": "object"
+    },
+    "CompanyProfile": {
+      "properties": {
+        "business_model": {
+          "$ref": "#/$defs/ProfileAttribute"
+        },
+        "challenges": {
+          "$ref": "#/$defs/ProfileAttribute"
+        },
+        "developments": {
+          "$ref": "#/$defs/ProfileAttribute"
+        },
+        "dx_opportunities": {
+          "$ref": "#/$defs/ProfileAttribute"
+        },
+        "employees": {
+          "$ref": "#/$defs/ProfileAttribute"
+        },
+        "expansion": {
+          "$ref": "#/$defs/ProfileAttribute"
+        },
+        "geography": {
+          "$ref": "#/$defs/ProfileAttribute"
+        },
+        "industry": {
+          "$ref": "#/$defs/ProfileAttribute"
+        },
+        "overview": {
+          "$ref": "#/$defs/ProfileAttribute"
+        },
+        "potential_investments": {
+          "$ref": "#/$defs/ProfileAttribute"
+        },
+        "products": {
+          "$ref": "#/$defs/ProfileAttribute"
+        },
+        "revenue_band": {
+          "$ref": "#/$defs/ProfileAttribute"
+        },
+        "technology_ecosystem": {
+          "$ref": "#/$defs/ProfileAttribute"
+        },
+        "year_established": {
+          "$ref": "#/$defs/ProfileAttribute"
+        }
+      },
+      "required": [
+        "overview",
+        "year_established",
+        "industry",
+        "business_model",
+        "products",
+        "geography",
+        "employees",
+        "revenue_band",
+        "developments",
+        "expansion",
+        "technology_ecosystem",
+        "challenges",
+        "dx_opportunities",
+        "potential_investments"
+      ],
+      "title": "CompanyProfile",
+      "type": "object"
+    },
+    "CompanyRef": {
+      "properties": {
+        "country": {
+          "title": "Country",
+          "type": "string"
+        },
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Domain"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "domain",
+        "country"
+      ],
+      "title": "CompanyRef",
+      "type": "object"
+    },
+    "Contact": {
+      "properties": {
+        "business_email_encrypted": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Business Email Encrypted"
+        },
+        "business_email_masked": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Business Email Masked"
+        },
+        "consent_status": {
+          "enum": [
+            "none",
+            "granted",
+            "opted_out"
+          ],
+          "title": "Consent Status",
+          "type": "string"
+        },
+        "contactable": {
+          "title": "Contactable",
+          "type": "boolean"
+        },
+        "contactable_reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Contactable Reasons",
+          "type": "array"
+        },
+        "department": {
+          "title": "Department",
+          "type": "string"
+        },
+        "email_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Email Hash"
+        },
+        "email_status": {
+          "enum": [
+            "verified",
+            "invalid",
+            "risky",
+            "unknown",
+            "none"
+          ],
+          "title": "Email Status",
+          "type": "string"
+        },
+        "full_name": {
+          "title": "Full Name",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "jurisdiction": {
+          "title": "Jurisdiction",
+          "type": "string"
+        },
+        "lawful_basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lawful Basis"
+        },
+        "phone_masked": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Phone Masked"
+        },
+        "seniority": {
+          "title": "Seniority",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/ContactSourceRef"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "target_role": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Target Role"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "title_confidence": {
+          "title": "Title Confidence",
+          "type": "number"
+        },
+        "title_method": {
+          "enum": [
+            "rules",
+            "llm"
+          ],
+          "title": "Title Method",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "full_name",
+        "title",
+        "department",
+        "seniority",
+        "target_role",
+        "title_confidence",
+        "title_method",
+        "jurisdiction",
+        "email_status",
+        "consent_status",
+        "lawful_basis",
+        "contactable",
+        "sources"
+      ],
+      "title": "Contact",
+      "type": "object"
+    },
+    "ContactSourceRef": {
+      "properties": {
+        "collected_at": {
+          "format": "date-time",
+          "title": "Collected At",
+          "type": "string"
+        },
+        "source_code": {
+          "title": "Source Code",
+          "type": "string"
+        },
+        "source_ref": {
+          "title": "Source Ref",
+          "type": "string"
+        },
+        "source_url": {
+          "title": "Source Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_code",
+        "source_ref",
+        "source_url",
+        "collected_at"
+      ],
+      "title": "ContactSourceRef",
+      "type": "object"
+    },
+    "ContactsOutput": {
+      "properties": {
+        "blocked": {
+          "items": {
+            "$ref": "#/$defs/Blocked"
+          },
+          "title": "Blocked",
+          "type": "array"
+        },
+        "contacts": {
+          "items": {
+            "$ref": "#/$defs/Contact"
+          },
+          "title": "Contacts",
+          "type": "array"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        },
+        "stats": {
+          "$ref": "#/$defs/ContactsStats",
+          "default": {
+            "contactable": 0,
+            "discovered": 0,
+            "llm_title_calls": 0,
+            "non_target": 0,
+            "rejected": 0,
+            "verified": 0
+          }
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "verifications": {
+          "items": {
+            "$ref": "#/$defs/Verification"
+          },
+          "title": "Verifications",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "ContactsOutput",
+      "type": "object"
+    },
+    "ContactsStats": {
+      "properties": {
+        "contactable": {
+          "default": 0,
+          "title": "Contactable",
+          "type": "integer"
+        },
+        "discovered": {
+          "default": 0,
+          "title": "Discovered",
+          "type": "integer"
+        },
+        "llm_title_calls": {
+          "default": 0,
+          "title": "Llm Title Calls",
+          "type": "integer"
+        },
+        "non_target": {
+          "default": 0,
+          "title": "Non Target",
+          "type": "integer"
+        },
+        "rejected": {
+          "default": 0,
+          "title": "Rejected",
+          "type": "integer"
+        },
+        "verified": {
+          "default": 0,
+          "title": "Verified",
+          "type": "integer"
+        }
+      },
+      "title": "ContactsStats",
+      "type": "object"
+    },
+    "CrawlSummary": {
+      "properties": {
+        "fetch_calls": {
+          "title": "Fetch Calls",
+          "type": "integer"
+        },
+        "fetched": {
+          "title": "Fetched",
+          "type": "boolean"
+        },
+        "pages": {
+          "title": "Pages",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "pages",
+        "fetched",
+        "fetch_calls"
+      ],
+      "title": "CrawlSummary",
+      "type": "object"
+    },
+    "EvalResult": {
+      "properties": {
+        "attempts": {
+          "default": 1,
+          "title": "Attempts",
+          "type": "integer"
+        },
+        "citation_coverage": {
+          "title": "Citation Coverage",
+          "type": "number"
+        },
+        "cited_sentences": {
+          "title": "Cited Sentences",
+          "type": "integer"
+        },
+        "factual_sentences": {
+          "title": "Factual Sentences",
+          "type": "integer"
+        },
+        "hallucination_flags": {
+          "items": {
+            "$ref": "#/$defs/HallucinationFlag"
+          },
+          "title": "Hallucination Flags",
+          "type": "array"
+        },
+        "hallucination_rate": {
+          "title": "Hallucination Rate",
+          "type": "number"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "pii_found": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Pii Found",
+          "type": "array"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        }
+      },
+      "required": [
+        "citation_coverage",
+        "factual_sentences",
+        "cited_sentences",
+        "hallucination_rate",
+        "passed"
+      ],
+      "title": "EvalResult",
+      "type": "object"
+    },
+    "HallucinationFlag": {
+      "properties": {
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "section": {
+          "title": "Section",
+          "type": "string"
+        },
+        "sentence": {
+          "title": "Sentence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "section",
+        "sentence",
+        "reason"
+      ],
+      "title": "HallucinationFlag",
+      "type": "object"
+    },
+    "IntelligenceReport": {
+      "properties": {
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "generated_at": {
+          "format": "date-time",
+          "title": "Generated At",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "offline-extractive",
+            "live-llm"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "prompt_version": {
+          "title": "Prompt Version",
+          "type": "string"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/$defs/ReportSection"
+          },
+          "title": "Sections",
+          "type": "array"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        }
+      },
+      "required": [
+        "sections",
+        "confidence",
+        "prompt_version",
+        "mode",
+        "generated_at"
+      ],
+      "title": "IntelligenceReport",
+      "type": "object"
+    },
+    "LLMUsage": {
+      "properties": {
+        "calls": {
+          "default": 0,
+          "title": "Calls",
+          "type": "integer"
+        },
+        "input_tokens": {
+          "default": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "output_tokens": {
+          "default": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        }
+      },
+      "title": "LLMUsage",
+      "type": "object"
+    },
+    "ProfileAttribute": {
+      "properties": {
+        "citations": {
+          "description": "chunk / fact ids",
+          "items": {
+            "type": "string"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "inferred": {
+          "default": false,
+          "title": "Inferred",
+          "type": "boolean"
+        },
+        "sources": {
+          "description": "source URLs",
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "title": "ProfileAttribute",
+      "type": "object"
+    },
+    "QuarantineFlag": {
+      "properties": {
+        "excerpt": {
+          "title": "Excerpt",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "excerpt",
+        "reason"
+      ],
+      "title": "QuarantineFlag",
+      "type": "object"
+    },
+    "ReportSection": {
+      "properties": {
+        "citations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "inferred_statements": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Inferred Statements",
+          "type": "array"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "title",
+        "text",
+        "confidence"
+      ],
+      "title": "ReportSection",
+      "type": "object"
+    },
+    "ResearchOutput": {
+      "properties": {
+        "citations": {
+          "additionalProperties": {
+            "$ref": "#/$defs/CitationRef"
+          },
+          "title": "Citations",
+          "type": "object"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        },
+        "eval": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvalResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "llm": {
+          "$ref": "#/$defs/LLMUsage",
+          "default": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0
+          }
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CompanyProfile"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "quarantined": {
+          "items": {
+            "$ref": "#/$defs/QuarantineFlag"
+          },
+          "title": "Quarantined",
+          "type": "array"
+        },
+        "report": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IntelligenceReport"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "signals": {
+          "items": {
+            "$ref": "#/$defs/Signal"
+          },
+          "title": "Signals",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "saved",
+            "blocked",
+            "failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "ResearchOutput",
+      "type": "object"
+    },
+    "Signal": {
+      "properties": {
+        "citation": {
+          "title": "Citation",
+          "type": "string"
+        },
+        "observed_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed At"
+        },
+        "source_url": {
+          "title": "Source Url",
+          "type": "string"
+        },
+        "strength": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Strength",
+          "type": "number"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "expansion",
+            "hiring",
+            "tech_adoption",
+            "leadership_change",
+            "erp_age"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "summary",
+        "source_url",
+        "strength",
+        "citation"
+      ],
+      "title": "Signal",
+      "type": "object"
+    },
+    "Verification": {
+      "properties": {
+        "contact_id": {
+          "title": "Contact Id",
+          "type": "string"
+        },
+        "method": {
+          "enum": [
+            "syntax",
+            "mx",
+            "provider",
+            "cache"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "provider_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provider Ref"
+        },
+        "result": {
+          "title": "Result",
+          "type": "string"
+        },
+        "verified_at": {
+          "format": "date-time",
+          "title": "Verified At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "contact_id",
+        "method",
+        "result",
+        "verified_at"
+      ],
+      "title": "Verification",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "company": {
+      "$ref": "#/$defs/CompanyRef"
+    },
+    "contacts": {
+      "$ref": "#/$defs/ContactsOutput"
+    },
+    "crawl": {
+      "$ref": "#/$defs/CrawlSummary"
+    },
+    "depth": {
+      "enum": [
+        "quick",
+        "standard",
+        "deep"
+      ],
+      "title": "Depth",
+      "type": "string"
+    },
+    "meta": {
+      "additionalProperties": true,
+      "title": "Meta",
+      "type": "object"
+    },
+    "research": {
+      "$ref": "#/$defs/ResearchOutput"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "company",
+    "depth",
+    "crawl",
+    "research",
+    "contacts"
+  ],
+  "title": "AccountOutput",
+  "type": "object"
+}

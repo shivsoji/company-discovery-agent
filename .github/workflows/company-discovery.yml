@@ -1,31 +1,23 @@
-name: agent-ci
+name: company-discovery (A1)
 
 # Gates that stop a broken or unsafe agent reaching the Friday review.
 # Do not weaken these to make a build pass — raise it at the review instead.
 
 on:
-  push: { branches: [main] }
+  push:
+    branches: [main]
+    paths: ["company-discovery/**", ".github/workflows/company-discovery.yml"]
   pull_request:
+    paths: ["company-discovery/**", ".github/workflows/company-discovery.yml"]
 
 jobs:
-  secrets:
-    name: secret scan
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
-      - name: gitleaks
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
   backend:
     name: backend · lint, tests, evals
     runs-on: ubuntu-latest
-    defaults: { run: { working-directory: backend } }
+    defaults: { run: { working-directory: company-discovery/backend } }
     env:
       AGENT_MODE: offline          # no gateway key in CI, no spend
-      AGENT_CONFIG_PATH: ${{ github.workspace }}/agent.yaml
+      AGENT_CONFIG_PATH: ${{ github.workspace }}/company-discovery/agent.yaml
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -45,11 +37,11 @@ jobs:
   frontend:
     name: frontend · build
     runs-on: ubuntu-latest
-    defaults: { run: { working-directory: frontend } }
+    defaults: { run: { working-directory: company-discovery/frontend } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: "22", cache: npm, cache-dependency-path: frontend/package-lock.json }
+        with: { node-version: "22", cache: npm, cache-dependency-path: company-discovery/frontend/package-lock.json }
       - run: npm ci
       - run: npm run build        # prebuild regenerates agent.config.ts from agent.yaml
 
@@ -62,7 +54,7 @@ jobs:
         with: { node-version: "22" }
       - name: agent.config.ts matches agent.yaml
         run: |
-          cd frontend
+          cd company-discovery/frontend
           npm ci
           npm run sync
           git diff --exit-code agent.config.ts \

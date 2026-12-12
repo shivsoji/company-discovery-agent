@@ -1,0 +1,46 @@
+# Golden profiles for the 6 sandbox companies with a crawl (builder-written from the
+# fixtures; a real golden set needs analyst-verified profiles of real companies).
+# Exact fields must match; *_contains fields must appear in the attribute value.
+companies:
+  "Brightforge Precision Engineering Limited":
+    year_established: 1987
+    industry: Manufacturing
+    employees: 201-500
+    revenue_band: 10M-50M
+    technology_ecosystem_contains: ["SAP ECC"]
+    signals: [expansion, hiring, leadership_change, erp_age]
+  "Northwind Analytics Ltd":
+    year_established: 2014
+    industry: Software
+    employees: 51-200
+    revenue_band: 1M-10M
+    technology_ecosystem_contains: ["Databricks", "Microsoft Azure"]
+    signals: [expansion, tech_adoption]
+  "Kaveri Infotech Solutions Private Limited":
+    year_established: 2006
+    industry: IT services
+    employees: 201-500
+    revenue_band: 10M-50M
+    technology_ecosystem_contains: ["AWS", "ServiceNow"]
+    signals: [expansion, hiring, tech_adoption]
+  "Sahyadri Auto Components Private Limited":
+    year_established: 1994
+    industry: Manufacturing
+    employees: 501-1000
+    revenue_band: 50M-250M
+    technology_ecosystem_contains: ["Oracle E-Business Suite"]
+    signals: [expansion, leadership_change, erp_age]
+  "Merlion Freight Pte. Ltd":
+    year_established: 2007
+    industry: Logistics
+    employees: 51-200
+    revenue_band: 10M-50M
+    technology_ecosystem_contains: ["CargoWise", "Xero"]
+    signals: [expansion, tech_adoption]
+  "Dune Health Clinics FZ LLC":
+    year_established: 2016
+    industry: Healthcare
+    employees: 51-200
+    revenue_band: 10M-50M
+    technology_ecosystem_contains: ["electronic medical record"]
+    signals: [expansion, leadership_change]

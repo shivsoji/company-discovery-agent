@@ -1,0 +1,27 @@
+{
+ "_notice": "SYNTHETIC email-verification-provider sandbox: the provider's verdict per test address.",
+ "results": {
+  "e.whitcombe@brightforge-precision.example": "deliverable",
+  "t.nowak@brightforge-precision.example": "deliverable",
+  "h.pryce@brightforge-precision.example": "catch_all",
+  "k.brenner@brightforge-precision.example": "deliverable",
+  "aisha.rahman@northwind-analytics.example": "deliverable",
+  "c.laurent@northwind-analytics.example": "deliverable",
+  "o.grant@northwind-analytics.example": "deliverable",
+  "p.nair@northwind-analytics.example": "deliverable",
+  "arvind.s@kaveri-infotech.example": "deliverable",
+  "meera.k@kaveri-infotech.example": "deliverable",
+  "rohit.bansal@kaveri-infotech.example": "undeliverable",
+  "sneha.iyer@kaveri-infotech.example": "deliverable",
+  "vikram.d@sahyadri-auto.example": "deliverable",
+  "anjali.k@sahyadri-auto.example": "deliverable",
+  "sunil.patil@sahyadri-auto.example": "deliverable",
+  "weiming.tan@merlionfreight.example": "deliverable",
+  "nur.aisyah@merlionfreight.example": "deliverable",
+  "layla.haddad@dunehealth.example": "deliverable",
+  "omar.farouk@dunehealth.example": "unknown"
+ },
+ "flaky": [
+  "nur.aisyah@merlionfreight.example"
+ ]
+}

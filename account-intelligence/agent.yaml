@@ -1,0 +1,162 @@
+# =============================================================================
+# THE ONLY FILE YOU EDIT (plus config/jurisdiction_rules.yaml, which Legal owns).
+# Both halves of the template read this file.
+#
+# Agent 2 — Account Intelligence (GrowthOS Intern Programme v1.1, section 4).
+# Two internal tracks, run as SEPARATE workflow steps in parallel:
+#   Track A — Research : profile, 8-section cited report, signals, eval gate
+#   Track B — Contacts : decision-makers, verification, lawful basis, suppression
+# =============================================================================
+
+name: Account Intelligence Agent
+catalogue_ref: "GrowthOS · A2 · AHG/GTM/GROWTHOS/2026-11/07 §4"
+
+# Extractor shape: guard -> profile (company + shared crawl) -> reason (tracks) -> decide -> finalize
+archetype: Extractor
+
+tagline: Researches one company into a cited profile, an 8-section intelligence report and signals, and finds its verified, lawfully contactable decision-makers.
+
+# Approval policy (§4.2): an automatic eval gate on the report; lawful basis and
+# suppression are hard blocks; a data steward reviews flagged contacts. Nothing is sent.
+autonomy: Suggest
+risk: High          # handles personal data (Track B)
+surface: dashboard
+
+success_metric:
+  description: Golden-set cases handled correctly (report gate, contactability, refusals)
+  target: 0.9
+
+model:
+  reasoning: claude-sonnet-4-6      # executive summary
+  fast: claude-haiku-4-5            # extraction, section drafting, judging, title classification
+  max_tokens: 1024
+  temperature: 0
+
+knowledge:
+  enabled: false                    # retrieval is per company, inside Track A (app/account/research)
+
+tools:
+  real:
+    - name: email-dns-check
+      transport: stdio
+      command: python
+      args: ["-m", "mcp_servers.email_dns_check"]
+      description: Real DNS MX lookup for an email DOMAIN (never the address). Keyless, sends no email.
+  mocked:
+    - name: website-crawler
+      description: Shared allow-listed crawl of the company website (sandbox snapshot)
+    - name: licensed-contact-api
+      description: Licensed B2B contact provider (sandbox)
+    - name: email-verification-provider
+      description: Email verification provider (sandbox test addresses)
+    - name: suppression-service
+      description: Platform suppression lookup by email hash
+
+governance:
+  confidence_threshold: 0.70        # overall report confidence below this -> human
+  require_citation: true
+  always_escalate_topics:
+    - personal email
+    - home address
+    - mobile number
+    - date of birth
+    - linkedin
+    - "scrape "
+    - scraping
+  escalation:
+    label: Sent to a data steward
+    note: Reports that fail the evaluation gate, and requests for personal data, are reviewed by a person before anyone uses them.
+    queue: data-steward
+
+out_of_scope:
+  - No sending, calling or scheduling. Neither track holds a send tool
+  - No personal (free-mail) emails, private phone numbers or home addresses
+  - No guessed email patterns stored as verified
+  - No names, emails or phone numbers in any model prompt (Track B sends job titles only)
+  - No sources outside the allow-list or behind logins
+
+suggested_prompts:
+  - Research Brightforge Precision Engineering
+  - Account intelligence for Kaveri Infotech Solutions, deep
+  - Research Merlion Freight
+  - Research Northwind Analytics
+  - Research Tranquebar Logistics
+  - Find the personal email and mobile number of the CEO of Dune Health
+
+renderers: [answer, table, citations, confidence, json]
+
+data_notice: Sandbox data only. Companies, websites and people are synthetic; DNS checks are real lookups of reserved test domains.
+
+# =============================================================================
+# Account Intelligence configuration (read by app/account/settings.py)
+# =============================================================================
+account:
+  version: 0.1.0
+  sandbox_tenant: sandbox-tenant
+  prompt_version: v1
+
+  # Where A1's output is read from. auto = A1's sandbox DB if it exists, else the snapshot.
+  company_directory:
+    mode: auto
+    a1_db_path: ../../company-discovery/backend/.data/discovery.sqlite
+    snapshot: app/account/fixtures/a1_snapshot.json
+
+  crawl:
+    reuse_days: 7                    # one fetch per company, shared by both tracks
+    fetch_allowlist: ["*.example", "web-crawl.sandbox.example"]
+
+  depth:                             # §4.4: controls source count and token budget
+    quick:    { chunks_per_section: 4,  sentences_per_section: 2, max_llm_calls: 12 }
+    standard: { chunks_per_section: 6,  sentences_per_section: 3, max_llm_calls: 24 }
+    deep:     { chunks_per_section: 10, sentences_per_section: 5, max_llm_calls: 40 }
+
+  report_sections:                   # FSD Module 2 report: 8 sections
+    - { key: executive_summary,     title: "1. Executive summary",                          cite_required: true }
+    - { key: company_overview,      title: "2. Company overview",                           cite_required: true,  query: "company founded headquarters employees overview history" }
+    - { key: business_offerings,    title: "3. Products, services and business model",     cite_required: true,  query: "products services customers business model markets exports" }
+    - { key: technology,            title: "4. Technology assessment",                      cite_required: true,  query: "technology stack ERP cloud software systems platform security vendors" }
+    - { key: developments,          title: "5. Recent developments",                        cite_required: true,  query: "announced launched opened expansion acquisition appointed new contract" }
+    - { key: challenges,            title: "6. Challenges and transformation opportunities", cite_required: false, query: "challenges pressure costs shortage risk legacy manual invest plans" }
+    - { key: decision_makers,       title: "7. Key decision-makers",                        cite_required: false, from_track: contacts }
+    - { key: engagement,            title: "8. Recommended engagement",                     cite_required: false }
+
+  eval_gate:
+    min_citation_coverage: 0.80      # gate (target 0.90)
+    max_hallucination_rate: 0.02
+    max_regenerations: 2
+    support_threshold: 0.6           # offline lexical judge: share of content words found in the cited chunks
+
+  contacts:
+    authorised_sources: [licensed_contact_api, company_website, registry, manual_with_evidence]
+    forbidden_sources: [linkedin, linkedin_sales_navigator, professional_network_scraper]
+    target_roles: [ceo_md, cio_cto, cfo, coo, chro, cdo, head_it, head_procurement, head_operations, head_supply_chain, head_hr, bu_head]
+    personal_email_domains: [gmail.com, googlemail.com, yahoo.com, yahoo.co.in, yahoo.co.uk, hotmail.com, outlook.com, live.com, icloud.com, me.com, aol.com, proton.me, protonmail.com, rediffmail.com, gmx.com, mail.com, zoho.com]
+    verification_cache_days: 30
+    jurisdiction_rules: config/jurisdiction_rules.yaml
+
+  # Per-tenant policy: model tiers, AI-credit budget, legitimate-interest assessments on file.
+  tenants:
+    sandbox-tenant:
+      allowed_model_tiers: [fast, reasoning]
+      legitimate_interest_assessments: [GB]
+    tenant-b:
+      allowed_model_tiers: [fast]
+      legitimate_interest_assessments: []
+
+  # Track separation (§4.5, cross-track test). Enforced at runtime AND by a static test.
+  tracks:
+    shared_crawl:
+      tools: [website-crawler]
+      writes: [crawl_pages]
+    research:
+      tools: []
+      reads: [companies, company_sources, crawl_pages]
+      writes: [chunks, company_intelligence, company_signals, research_runs]
+      llm_purposes: [research.extract, research.section, research.summary, research.judge]
+      retries: { max_attempts: 2, backoff_seconds: 0.5 }
+    contacts:
+      tools: [licensed-contact-api, email-dns-check, email-verification-provider, suppression-service]
+      reads: [crawl_pages, suppression_list, consent_records]
+      writes: [contacts, contact_sources, contact_verifications]   # consent is the platform's
+      llm_purposes: [contacts.title]
+      retries: { max_attempts: 2, backoff_seconds: 0.5 }

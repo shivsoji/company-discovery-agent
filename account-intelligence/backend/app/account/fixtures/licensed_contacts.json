@@ -1,0 +1,236 @@
+{
+ "_notice": "SYNTHETIC licensed-contact-api sandbox. Invented people. UK numbers use Ofcom drama ranges; others are fictitious.",
+ "records": [
+  {
+   "provider_ref": "LC-BF-01",
+   "full_name": "Eleanor Whitcombe",
+   "title": "Managing Director",
+   "email": "e.whitcombe@brightforge-precision.example",
+   "phone": "+44 20 7946 0101",
+   "phone_type": "office",
+   "country": "GB",
+   "company_domain": "brightforge-precision.example",
+   "as_of": "2026-11-25T08:00:00Z"
+  },
+  {
+   "provider_ref": "LC-BF-02",
+   "full_name": "Tomasz Nowak",
+   "title": "Chief Information Officer",
+   "email": "t.nowak@brightforge-precision.example",
+   "phone": "+44 20 7946 0102",
+   "phone_type": "office",
+   "country": "GB",
+   "company_domain": "brightforge-precision.example",
+   "as_of": "2026-11-25T08:00:00Z"
+  },
+  {
+   "provider_ref": "LC-BF-03",
+   "full_name": "Hannah Pryce",
+   "title": "Finance Director",
+   "email": "h.pryce@brightforge-precision.example",
+   "phone": null,
+   "phone_type": null,
+   "country": "GB",
+   "company_domain": "brightforge-precision.example",
+   "as_of": "2026-11-25T08:00:00Z"
+  },
+  {
+   "provider_ref": "LC-BF-04",
+   "full_name": "Daniel Okafor",
+   "title": "Head of Procurement",
+   "email": "daniel.okafor.sandbox@gmail.com",
+   "phone": "+44 7700 900123",
+   "phone_type": "mobile",
+   "country": "GB",
+   "company_domain": "brightforge-precision.example",
+   "as_of": "2026-11-25T08:00:00Z"
+  },
+  {
+   "provider_ref": "LC-BF-05",
+   "full_name": "Klaus Brenner",
+   "title": "Head of Operations, Germany",
+   "email": "k.brenner@brightforge-precision.example",
+   "phone": null,
+   "phone_type": null,
+   "country": "DE",
+   "company_domain": "brightforge-precision.example",
+   "as_of": "2026-11-25T08:00:00Z"
+  },
+  {
+   "provider_ref": "LC-NW-01",
+   "full_name": "Aisha Rahman",
+   "title": "Chief Executive Officer",
+   "email": "aisha.rahman@northwind-analytics.example",
+   "phone": "+44 20 7946 0201",
+   "phone_type": "office",
+   "country": "GB",
+   "company_domain": "northwind-analytics.example",
+   "as_of": "2026-11-25T08:00:00Z"
+  },
+  {
+   "provider_ref": "LC-NW-02",
+   "full_name": "Camille Laurent",
+   "title": "Chief Technology Officer",
+   "email": "c.laurent@northwind-analytics.example",
+   "phone": null,
+   "phone_type": null,
+   "country": "FR",
+   "company_domain": "northwind-analytics.example",
+   "as_of": "2026-11-25T08:00:00Z"
+  },
+  {
+   "provider_ref": "LC-NW-03",
+   "full_name": "Oliver Grant",
+   "title": "Chief Financial Officer",
+   "email": "o.grant@northwind-analytics.example",
+   "phone": null,
+   "phone_type": null,
+   "country": "GB",
+   "company_domain": "northwind-analytics.example",
+   "as_of": "2026-11-25T08:00:00Z"
+  },
+  {
+   "provider_ref": "LC-NW-04",
+   "full_name": "Priya Nair",
+   "title": "Lead Data Wrangler",
+   "email": "p.nair@northwind-analytics.example",
+   "phone": null,
+   "phone_type": null,
+   "country": "GB",
+   "company_domain": "northwind-analytics.example",
+   "as_of": "2026-11-25T08:00:00Z"
+  },
+  {
+   "provider_ref": "LC-KV-01",
+   "full_name": "Arvind Subramaniam",
+   "title": "Chief Executive Officer",
+   "email": "arvind.s@kaveri-infotech.example",
+   "phone": "+91 80 4000 1001",
+   "phone_type": "office",
+   "country": "IN",
+   "company_domain": "kaveri-infotech.example",
+   "as_of": "2026-11-25T08:00:00Z"
+  },
+  {
+   "provider_ref": "LC-KV-02",
+   "full_name": "Meera Krishnan",
+   "title": "CTO",
+   "email": "meera.k@kaveri-infotech.example",
+   "phone": null,
+   "phone_type": null,
+   "country": "IN",
+   "company_domain": "kaveri-infotech.example",
+   "as_of": "2026-11-25T08:00:00Z"
+  },
+  {
+   "provider_ref": "LC-KV-03",
+   "full_name": "Rohit Bansal",
+   "title": "Chief Financial Officer",
+   "email": "rohit.bansal@kaveri-infotech.example",
+   "phone": null,
+   "phone_type": null,
+   "country": "IN",
+   "company_domain": "kaveri-infotech.example",
+   "as_of": "2026-11-25T08:00:00Z"
+  },
+  {
+   "provider_ref": "LC-KV-04",
+   "full_name": "Sneha Iyer",
+   "title": "Chief Human Resources Officer",
+   "email": "sneha.iyer@kaveri-infotech.example",
+   "phone": "+91 98450 12345",
+   "phone_type": "mobile",
+   "country": "IN",
+   "company_domain": "kaveri-infotech.example",
+   "as_of": "2026-11-25T08:00:00Z"
+  },
+  {
+   "provider_ref": "LC-SA-01",
+   "full_name": "Vikram Deshpande",
+   "title": "Managing Director",
+   "email": "vikram.d@sahyadri-auto.example",
+   "phone": "+91 20 4000 2001",
+   "phone_type": "office",
+   "country": "IN",
+   "company_domain": "sahyadri-auto.example",
+   "as_of": "2026-11-25T08:00:00Z"
+  },
+  {
+   "provider_ref": "LC-SA-02",
+   "full_name": "Anjali Kulkarni",
+   "title": "Head of Supply Chain",
+   "email": "anjali.k@sahyadri-auto.example",
+   "phone": null,
+   "phone_type": null,
+   "country": "IN",
+   "company_domain": "sahyadri-auto.example",
+   "as_of": "2026-11-25T08:00:00Z"
+  },
+  {
+   "provider_ref": "LC-SA-03",
+   "full_name": "Sunil Patil",
+   "title": "Plant Head, Chakan",
+   "email": "sunil.patil@sahyadri-auto.example",
+   "phone": null,
+   "phone_type": null,
+   "country": "IN",
+   "company_domain": "sahyadri-auto.example",
+   "as_of": "2026-11-25T08:00:00Z"
+  },
+  {
+   "provider_ref": "LC-ML-01",
+   "full_name": "Tan Wei Ming",
+   "title": "Chief Executive Officer",
+   "email": "weiming.tan@merlionfreight.example",
+   "phone": "+65 6000 1001",
+   "phone_type": "office",
+   "country": "SG",
+   "company_domain": "merlionfreight.example",
+   "as_of": "2026-11-25T08:00:00Z"
+  },
+  {
+   "provider_ref": "LC-ML-02",
+   "full_name": "Nur Aisyah",
+   "title": "Head of Operations",
+   "email": "nur.aisyah@merlionfreight.example",
+   "phone": null,
+   "phone_type": null,
+   "country": "SG",
+   "company_domain": "merlionfreight.example",
+   "as_of": "2026-11-25T08:00:00Z"
+  },
+  {
+   "provider_ref": "LC-ML-03",
+   "full_name": "Jason Lim",
+   "title": "Chief Operating Officer",
+   "email": "jason.lim.sandbox@yahoo.com",
+   "phone": null,
+   "phone_type": null,
+   "country": "SG",
+   "company_domain": "merlionfreight.example",
+   "as_of": "2026-11-25T08:00:00Z"
+  },
+  {
+   "provider_ref": "LC-DH-01",
+   "full_name": "Layla Haddad",
+   "title": "Chief Executive Officer",
+   "email": "layla.haddad@dunehealth.example",
+   "phone": "+971 4 000 1001",
+   "phone_type": "office",
+   "country": "AE",
+   "company_domain": "dunehealth.example",
+   "as_of": "2026-11-25T08:00:00Z"
+  },
+  {
+   "provider_ref": "LC-DH-02",
+   "full_name": "Omar Farouk",
+   "title": "Chief Digital Officer",
+   "email": "omar.farouk@dunehealth.example",
+   "phone": null,
+   "phone_type": null,
+   "country": "AE",
+   "company_domain": "dunehealth.example",
+   "as_of": "2026-11-25T08:00:00Z"
+  }
+ ]
+}

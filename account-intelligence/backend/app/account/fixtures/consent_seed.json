@@ -1,0 +1,46 @@
+{
+ "_notice": "SYNTHETIC consent and suppression seed for the sandbox tenant (hashed at load time).",
+ "consent": [
+  {
+   "email": "arvind.s@kaveri-infotech.example",
+   "status": "granted",
+   "basis": "consent",
+   "evidence": "Webinar registration form, consent checkbox v3",
+   "recorded_at": "2026-09-01T10:00:00Z"
+  },
+  {
+   "email": "sneha.iyer@kaveri-infotech.example",
+   "status": "granted",
+   "basis": "consent",
+   "evidence": "Event badge scan with consent notice",
+   "recorded_at": "2026-10-11T09:30:00Z"
+  },
+  {
+   "email": "vikram.d@sahyadri-auto.example",
+   "status": "granted",
+   "basis": "consent",
+   "evidence": "Signed NDA cover email requesting updates",
+   "recorded_at": "2026-08-20T12:00:00Z"
+  },
+  {
+   "email": "anjali.k@sahyadri-auto.example",
+   "status": "opted_out",
+   "basis": "consent",
+   "evidence": "Unsubscribe link, campaign Q3-2026",
+   "recorded_at": "2026-10-02T15:00:00Z"
+  },
+  {
+   "email": "layla.haddad@dunehealth.example",
+   "status": "granted",
+   "basis": "consent",
+   "evidence": "Partner portal registration",
+   "recorded_at": "2026-07-14T08:00:00Z"
+  }
+ ],
+ "suppression": [
+  {
+   "email": "o.grant@northwind-analytics.example",
+   "reason": "requested_no_contact"
+  }
+ ]
+}

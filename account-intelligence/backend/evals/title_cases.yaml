@@ -1,0 +1,49 @@
+# Title classifier golden set (builder-written; extend with real, anonymised titles).
+# role: expected target role, or null for "not a target decision-maker".
+target_accuracy: 0.9
+cases:
+  - { title: "Managing Director", role: ceo_md }
+  - { title: "Chief Executive Officer", role: ceo_md }
+  - { title: "CEO & Co-Founder", role: ceo_md }
+  - { title: "Country Manager, India", role: ceo_md }
+  - { title: "President", role: ceo_md }
+  - { title: "Chief Information Officer", role: cio_cto }
+  - { title: "CTO", role: cio_cto }
+  - { title: "Group CIO", role: cio_cto }
+  - { title: "Chief Financial Officer", role: cfo }
+  - { title: "Finance Director", role: cfo }
+  - { title: "Director of Finance", role: cfo }
+  - { title: "Chief Operating Officer", role: coo }
+  - { title: "Operations Director", role: coo }
+  - { title: "Chief Human Resources Officer", role: chro }
+  - { title: "Chief People Officer", role: chro }
+  - { title: "HR Director", role: chro }
+  - { title: "Chief Digital Officer", role: cdo }
+  - { title: "Chief Data Officer", role: cdo }
+  - { title: "Head of IT", role: head_it }
+  - { title: "IT Director", role: head_it }
+  - { title: "VP Engineering", role: head_it }
+  - { title: "Head of Infrastructure", role: head_it }
+  - { title: "Head of Procurement", role: head_procurement }
+  - { title: "Purchasing Manager", role: head_procurement }
+  - { title: "Chief Procurement Officer", role: head_procurement }
+  - { title: "Director, Group Sourcing & Vendor Management", role: head_procurement }
+  - { title: "Head of Supply Chain", role: head_supply_chain }
+  - { title: "Logistics Director", role: head_supply_chain }
+  - { title: "Head of Operations", role: head_operations }
+  - { title: "Plant Head, Chakan", role: head_operations }
+  - { title: "Factory Manager", role: head_operations }
+  - { title: "Vice President, Operations", role: head_operations }
+  - { title: "Director of Production Systems", role: head_operations }
+  - { title: "Head of HR", role: head_hr }
+  - { title: "Talent Acquisition Head", role: head_hr }
+  - { title: "Head of People & Culture", role: head_hr }
+  - { title: "General Manager", role: bu_head }
+  - { title: "Business Unit Head, Aerospace", role: bu_head }
+  - { title: "Executive Assistant to the CEO", role: null }
+  - { title: "Former CFO", role: null }
+  - { title: "Lead Data Wrangler", role: null }
+  - { title: "Software Engineer", role: null }
+  - { title: "Marketing Intern", role: null }
+  - { title: "Account Executive", role: null }
+  - { title: "Office Administrator", role: null }

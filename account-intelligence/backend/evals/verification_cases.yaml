@@ -1,0 +1,16 @@
+# Verification ladder golden set: address -> expected status.
+# Builder-written over the sandbox provider + offline DNS fixtures.
+target_agreement: 0.95
+cases:
+  - { email: e.whitcombe@brightforge-precision.example, expect: verified }
+  - { email: t.nowak@brightforge-precision.example, expect: verified }
+  - { email: h.pryce@brightforge-precision.example, expect: risky }
+  - { email: aisha.rahman@northwind-analytics.example, expect: verified }
+  - { email: rohit.bansal@kaveri-infotech.example, expect: invalid }
+  - { email: omar.farouk@dunehealth.example, expect: unknown }
+  - { email: nur.aisyah@merlionfreight.example, expect: verified }      # provider fails once, retried
+  - { email: nobody@kaveri-infotech.example, expect: unknown }          # provider has no verdict
+  - { email: x@no-mail-domain.example, expect: invalid }                # no MX and no A record
+  - { email: "broken@@kaveri-infotech.example", expect: invalid }       # syntax
+  - { email: "no-at-sign.example", expect: invalid }                    # syntax
+  - { email: sales@mail-ok.example, expect: unknown }                   # MX ok, provider has no verdict

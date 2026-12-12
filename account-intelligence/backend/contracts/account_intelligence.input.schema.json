@@ -1,0 +1,41 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "company_id": {
+      "description": "must exist in A1 output with >= 1 source",
+      "minLength": 1,
+      "title": "Company Id",
+      "type": "string"
+    },
+    "depth": {
+      "default": "standard",
+      "enum": [
+        "quick",
+        "standard",
+        "deep"
+      ],
+      "title": "Depth",
+      "type": "string"
+    },
+    "sources": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Sources",
+      "type": "array"
+    },
+    "target_roles": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Target Roles",
+      "type": "array"
+    }
+  },
+  "required": [
+    "company_id"
+  ],
+  "title": "AccountInput",
+  "type": "object"
+}

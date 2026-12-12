@@ -1,0 +1,19 @@
+{
+ "_notice": "Offline stand-in for the real email-dns-check tool. Reserved test TLDs (RFC 2606/6761) never resolve, so the sandbox provider decides for them; overrides simulate real-world outcomes.",
+ "overrides": {
+  "no-mail-domain.example": {
+   "has_mx": false,
+   "implicit_mx": false,
+   "reserved_test_domain": false,
+   "mx": []
+  },
+  "mail-ok.example": {
+   "has_mx": true,
+   "implicit_mx": false,
+   "reserved_test_domain": false,
+   "mx": [
+    "mx1.mail-ok.example"
+   ]
+  }
+ }
+}
