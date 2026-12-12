@@ -491,8 +491,6 @@ in the answer.
   LLM is not built yet. When added, every extracted field must be labelled *inferred*.
 - **Stretch goals:** news-based signal detection; a scheduled job to re-verify companies
   older than 90 days.
-- **Lint:** newer ruff flags `app/observability.py` and `evals/run_evals.py`, which are
-  template files left unchanged here.
 
 ---
 

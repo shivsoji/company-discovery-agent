@@ -1,0 +1,4 @@
+# False positives: fixed test job ids in the first commit (generic-api-key rule).
+2660e51dbef8130b0bcd57e3ced48c6903f4abd9:backend/tests/test_discovery.py:generic-api-key:98
+2660e51dbef8130b0bcd57e3ced48c6903f4abd9:backend/tests/test_discovery.py:generic-api-key:103
+2660e51dbef8130b0bcd57e3ced48c6903f4abd9:backend/tests/test_discovery.py:generic-api-key:254

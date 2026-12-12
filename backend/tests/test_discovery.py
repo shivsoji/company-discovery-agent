@@ -36,6 +36,9 @@ from app.tools import get_registry
 CFG = get_discovery_cfg()
 TENANT = "sandbox-tenant"
 NOW = datetime(2026, 11, 20, 9, 0, tzinfo=UTC)
+# Fixed job ids for tests (named without "key" so secret scanners don't mistake them for credentials).
+JOB_A, JOB_B, JOB_C = "test-job-0001", "test-job-0002", "test-job-0003"
+VERIFY_1, VERIFY_2 = "verify-job-0001", "verify-job-0002"
 
 
 def _input(criteria: dict, sources: list[str] | None = None, max_results: int = 500,
@@ -95,12 +98,12 @@ class TestContract:
     def test_max_results_bounds(self, max_results):
         with pytest.raises(ValidationError):
             DiscoveryInput(criteria=ICPCriteria(countries=["GB"]), sources=["companies_house"],
-                           max_results=max_results, idempotency_key="key-12345678")
+                           max_results=max_results, idempotency_key=JOB_C)
 
     def test_at_least_one_source(self):
         with pytest.raises(ValidationError):
             DiscoveryInput(criteria=ICPCriteria(countries=["GB"]), sources=[],
-                           idempotency_key="key-12345678")
+                           idempotency_key=JOB_C)
 
     def test_output_validates_against_schema(self):
         out = run_discovery(_input({"countries": ["SG"]}), TENANT, _registry_call())
@@ -251,7 +254,7 @@ class TestLicence:
 
     def test_runner_rechecks_licence(self):
         inp = DiscoveryInput(criteria=ICPCriteria(countries=["GB"]), sources=["premium_intent_data"],
-                             idempotency_key="key-12345678")
+                             idempotency_key=JOB_C)
         with pytest.raises(planner.PolicyError):
             collect(inp, TENANT, _registry_call())
 
@@ -330,10 +333,10 @@ class TestPersistence:
         assert [c.id for c in second.companies] == [c.id for c in first.companies]
 
     def test_same_search_new_key_creates_zero_rows(self):
-        run_discovery(_input(ALL, key="job-run-0001"), TENANT, _registry_call())
+        run_discovery(_input(ALL, key=JOB_A), TENANT, _registry_call())
         store = open_store(TENANT)
         before = (store.count("companies"), store.count("company_sources"))
-        again = run_discovery(_input(ALL, key="job-run-0002"), TENANT, _registry_call())
+        again = run_discovery(_input(ALL, key=JOB_B), TENANT, _registry_call())
         assert not again.replayed
         assert again.stats.written == 0
         assert again.stats.merged_into_existing == len(again.companies)
@@ -356,7 +359,7 @@ class TestPersistence:
         lic = _rec("licensed_data", "L1", name="Vega Robotics Ltd", domain="vega.example",
                    country="GB", city="Leeds", employee_band="201-500", industry="manufacturing")
         call = _fake_tool({"licensed-data-sandbox": [lic]})
-        first = run_discovery(_input({"countries": ["GB"]}, sources=["licensed_data"], key="verify-0001"),
+        first = run_discovery(_input({"countries": ["GB"]}, sources=["licensed_data"], key=VERIFY_1),
                               TENANT, call)
         company_id = first.companies[0].id
         store = open_store(TENANT)
@@ -365,7 +368,7 @@ class TestPersistence:
         web = _rec("web_directory", "W1", name="Vega Robotics", domain="vega.example",
                    country="GB", city="York", employees="51-200", industry="manufacturing")
         call2 = _fake_tool({"web-directory-crawler": [web]})
-        second = run_discovery(_input({"countries": ["GB"]}, sources=["web_directory"], key="verify-0002"),
+        second = run_discovery(_input({"countries": ["GB"]}, sources=["web_directory"], key=VERIFY_2),
                                TENANT, call2)
         co = second.companies[0]
         assert co.id == company_id and co.status == "verified"
