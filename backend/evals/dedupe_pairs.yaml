@@ -1,0 +1,45 @@
+# Dedupe golden set (§3.8): hand-labelled pairs. same: true = one company.
+# STARTER SET of 40 pairs; the programme target is 300. Add pairs from real
+# review-queue decisions, especially the hard ones. Never relabel a pair to make the score pass.
+# Scored by: python -m evals.run_dedupe_eval   (precision >= 0.97, recall >= 0.9)
+pairs:
+  - { a: { name: "ASHBY & LOWE RETAIL LIMITED", domain: null, country: GB }, b: { name: "Ashby and Lowe Retail Ltd", domain: "ashbylowe.example", country: GB }, same: true, note: "ampersand + legal form" }
+  - { a: { name: "MERLION FREIGHT PTE. LTD.", domain: null, country: SG }, b: { name: "Merlion Freight Pte Ltd", domain: "merlionfreight.example", country: SG }, same: true, note: "punctuation" }
+  - { a: { name: "Dune Health Clinics FZ-LLC", domain: "dunehealth.example", country: AE }, b: { name: "Dune Health Clinics FZ LLC", domain: "dunehealth.example", country: AE }, same: true, note: "same domain" }
+  - { a: { name: "KAVERI INFOTECH SOLUTIONS PRIVATE LIMITED", domain: null, country: IN }, b: { name: "Kaveri Infotech Solutions Pvt. Ltd.", domain: "kaveri-infotech.example", country: IN }, same: true, note: "pvt/private" }
+  - { a: { name: "The Brightforge Precision Engineering Co", domain: null, country: GB }, b: { name: "Brightforge Precision Engineering Ltd", domain: null, country: GB }, same: true, note: "leading the, trailing co" }
+  - { a: { name: "Northwind Analytics", domain: "northwind-analytics.example", country: GB }, b: { name: "Northwind Data Science Ltd", domain: "northwind-analytics.example", country: GB }, same: true, note: "rebrand, same domain" }
+  - { a: { name: "Pemberton Steel Fabrications Limited", domain: null, country: GB }, b: { name: "Pemberton Steel Fabrication", domain: "pemberton-steel.example", country: GB }, same: true, note: "plural" }
+  - { a: { name: "Sahyadri Auto Components", domain: "https://www.sahyadri-auto.example/about", country: IN }, b: { name: "Sahyadri Auto Components Pvt Ltd", domain: "sahyadri-auto.example", country: IN }, same: true, note: "URL vs bare domain" }
+  - { a: { name: "Tranquebar Logistics Private Limited", domain: null, country: IN }, b: { name: "TRANQUEBAR LOGISTICS PVT LTD", domain: null, country: IN }, same: true, note: "case" }
+  - { a: { name: "Gulfstream Logistics FZCO", domain: "gulfstream-logistics.example", country: AE }, b: { name: "Gulfstream Logistics", domain: "http://gulfstream-logistics.example", country: AE }, same: true, note: "scheme" }
+  - { a: { name: "Corran Foods Limited", domain: null, country: GB }, b: { name: "Corran Foods plc", domain: null, country: GB }, same: true, note: "ltd vs plc" }
+  - { a: { name: "Straits Data Systems Pte Ltd", domain: null, country: SG }, b: { name: "Straits Data Systems", domain: null, country: SG }, same: true, note: "no suffix" }
+  - { a: { name: "Vriksha Textiles Pvt Ltd", domain: null, country: IN }, b: { name: "Vriksha Textiles Private Limited", domain: "vriksha.example", country: IN }, same: true, note: "pvt" }
+  - { a: { name: "Halden Medical Devices plc", domain: "halden-medical.example", country: GB }, b: { name: "HALDEN MEDICAL DEVICES PLC", domain: null, country: GB }, same: true, note: "registry vs licensed" }
+  - { a: { name: "Deccan Pharma Labs Ltd", domain: "deccanpharma.example", country: IN }, b: { name: "Deccan Pharma Labs Limited", domain: "deccanpharma.example", country: IN }, same: true, note: "same domain" }
+  - { a: { name: "Kallang Marine Logistics Pte. Ltd.", domain: null, country: SG }, b: { name: "Kallang Marine Logistics Pte Ltd", domain: "kallangmarine.example", country: SG }, same: true, note: "punctuation" }
+  - { a: { name: "Larchfield Fintech Ltd", domain: null, country: GB }, b: { name: "Larchfield FinTech Limited", domain: null, country: GB }, same: true, note: "camel case" }
+  - { a: { name: "Falcon Gate Trading FZE", domain: "falcon-gate.example", country: AE }, b: { name: "Falcon Gate Trading", domain: "www.falcon-gate.example", country: AE }, same: true, note: "www" }
+  - { a: { name: "Coromandel Precision Tools Pvt Ltd", domain: null, country: IN }, b: { name: "Coromandel Precision Tools", domain: "coromandeltools.example", country: IN }, same: true, note: "no suffix" }
+  - { a: { name: "Raffles Ledger Pte Ltd", domain: "raffles-ledger.example", country: SG }, b: { name: "Raffles Ledger Holdings Pte Ltd", domain: "raffles-ledger.example", country: SG }, same: true, note: "holdings, same domain" }
+  - { a: { name: "Kaveri Infotech Solutions Pvt Ltd", domain: "kaveri-infotech.example", country: IN }, b: { name: "Kaveri Infotech Services Pvt Ltd", domain: "kaveriinfotechservices.example", country: IN }, same: false, note: "similar names, different domains" }
+  - { a: { name: "Kaveri Infotech Solutions Pvt Ltd", domain: null, country: IN }, b: { name: "Kaveri Infotech Services Pvt Ltd", domain: null, country: IN }, same: false, note: "solutions vs services" }
+  - { a: { name: "Kestrel Logistics Limited", domain: null, country: GB }, b: { name: "Kestrel Logistics Scotland Ltd", domain: null, country: GB }, same: false, note: "regional sibling" }
+  - { a: { name: "Orchid Health Pte Ltd", domain: null, country: SG }, b: { name: "Orchid Health Pvt Ltd", domain: null, country: IN }, same: false, note: "same name, different country" }
+  - { a: { name: "Acme Engineering Ltd", domain: "acme-eng.example", country: GB }, b: { name: "Acme Engineering Ltd", domain: "acme-engineering.example", country: GB }, same: false, note: "identical names, different domains" }
+  - { a: { name: "Oakhurst Health Partners Ltd", domain: null, country: GB }, b: { name: "Oakhurst Health Partnership", domain: "oakhurst-health.example", country: GB }, same: false, note: "ambiguous; human said different" }
+  - { a: { name: "Indus Cloudworks Pvt Ltd", domain: null, country: IN }, b: { name: "Indus Cloud Systems Pvt Ltd", domain: null, country: IN }, same: false, note: "shared prefix" }
+  - { a: { name: "Merrow Plastics Ltd", domain: null, country: GB }, b: { name: "Merrow Packaging Ltd", domain: null, country: GB }, same: false, note: "shared first word" }
+  - { a: { name: "Sentosa Retail Group Pte Ltd", domain: null, country: SG }, b: { name: "Sentosa Resorts Pte Ltd", domain: null, country: SG }, same: false, note: "shared first word" }
+  - { a: { name: "Narmada Steel Castings Ltd", domain: null, country: IN }, b: { name: "Narmada Steel Forgings Ltd", domain: null, country: IN }, same: false, note: "one word differs" }
+  - { a: { name: "Tidewater Freight Services Ltd", domain: null, country: GB }, b: { name: "Tidewater Marine Services Ltd", domain: null, country: GB }, same: false, note: "one word differs" }
+  - { a: { name: "Quillon Software Ltd", domain: null, country: GB }, b: { name: "Quillon Systems Ltd", domain: null, country: GB }, same: false, note: "short names" }
+  - { a: { name: "Yamuna Fintech Pvt Ltd", domain: null, country: IN }, b: { name: "Yamuna Finance Pvt Ltd", domain: null, country: IN }, same: false, note: "near-identical stems" }
+  - { a: { name: "Malabar Retail Ventures Pvt Ltd", domain: null, country: IN }, b: { name: "Malabar Gold Retail Pvt Ltd", domain: null, country: IN }, same: false, note: "word inserted" }
+  - { a: { name: "Konkan Cold Chain Pvt Ltd", domain: "konkancoldchain.example", country: IN }, b: { name: "Konkan Cold Storage Pvt Ltd", domain: null, country: IN }, same: false, note: "one word differs" }
+  - { a: { name: "Gulfstream Logistics FZCO", domain: "gulfstream-logistics.example", country: AE }, b: { name: "Gulfstream Logistics LLC", domain: "gulfstream-ae.example", country: AE }, same: false, note: "different free-zone entity and domain" }
+  - { a: { name: "Saadiyat Software FZ-LLC", domain: null, country: AE }, b: { name: "Saadiyat Solar FZ-LLC", domain: null, country: AE }, same: false, note: "shared first word" }
+  - { a: { name: "Tanjong Precision Pte Ltd", domain: null, country: SG }, b: { name: "Tanjong Pagar Precision Pte Ltd", domain: null, country: SG }, same: false, note: "word inserted" }
+  - { a: { name: "Brightforge Precision Engineering Ltd", domain: null, country: GB }, b: { name: "Brightforge Precision Engineering Ltd", domain: null, country: IN }, same: false, note: "same name, different country" }
+  - { a: { name: "Aravalli IT Services Pvt Ltd", domain: null, country: IN }, b: { name: "Aravalli Infra Services Pvt Ltd", domain: null, country: IN }, same: false, note: "IT vs Infra" }

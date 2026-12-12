@@ -1,0 +1,387 @@
+{
+  "$defs": {
+    "Company": {
+      "properties": {
+        "city": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "City"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "country": {
+          "title": "Country",
+          "type": "string"
+        },
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "employee_band": {
+          "anyOf": [
+            {
+              "enum": [
+                "1-10",
+                "11-50",
+                "51-200",
+                "201-500",
+                "501-1000",
+                "1001-5000",
+                "5001+"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Employee Band"
+        },
+        "founded_year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Founded Year"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "industry_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Industry Id"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "registry_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Registry Id"
+        },
+        "revenue_band": {
+          "anyOf": [
+            {
+              "enum": [
+                "<1M",
+                "1M-10M",
+                "10M-50M",
+                "50M-250M",
+                "250M+"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revenue Band"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "pending_verification",
+            "verified"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "website": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Website"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "country",
+        "confidence",
+        "status"
+      ],
+      "title": "Company",
+      "type": "object"
+    },
+    "CompanySource": {
+      "properties": {
+        "collected_at": {
+          "format": "date-time",
+          "title": "Collected At",
+          "type": "string"
+        },
+        "company_id": {
+          "title": "Company Id",
+          "type": "string"
+        },
+        "confidence": {
+          "description": "source reliability",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "fields": {
+          "description": "company fields this source supplied",
+          "items": {
+            "type": "string"
+          },
+          "title": "Fields",
+          "type": "array"
+        },
+        "source_code": {
+          "title": "Source Code",
+          "type": "string"
+        },
+        "source_ref": {
+          "title": "Source Ref",
+          "type": "string"
+        },
+        "source_type": {
+          "enum": [
+            "registry",
+            "licensed",
+            "annual_report",
+            "website",
+            "directory"
+          ],
+          "title": "Source Type",
+          "type": "string"
+        },
+        "source_url": {
+          "title": "Source Url",
+          "type": "string"
+        },
+        "synthetic": {
+          "default": false,
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "verification_status": {
+          "enum": [
+            "registry_confirmed",
+            "unverified",
+            "verified"
+          ],
+          "title": "Verification Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "company_id",
+        "source_code",
+        "source_type",
+        "source_ref",
+        "source_url",
+        "collected_at",
+        "confidence",
+        "verification_status",
+        "fields"
+      ],
+      "title": "CompanySource",
+      "type": "object"
+    },
+    "DiscoveryStats": {
+      "properties": {
+        "deduplicated": {
+          "default": 0,
+          "title": "Deduplicated",
+          "type": "integer"
+        },
+        "errors_by_source": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Errors By Source",
+          "type": "object"
+        },
+        "excluded_by_criteria": {
+          "default": 0,
+          "title": "Excluded By Criteria",
+          "type": "integer"
+        },
+        "flagged_low_confidence": {
+          "default": 0,
+          "title": "Flagged Low Confidence",
+          "type": "integer"
+        },
+        "found": {
+          "default": 0,
+          "title": "Found",
+          "type": "integer"
+        },
+        "merged_into_existing": {
+          "default": 0,
+          "title": "Merged Into Existing",
+          "type": "integer"
+        },
+        "sent_to_review": {
+          "default": 0,
+          "title": "Sent To Review",
+          "type": "integer"
+        },
+        "written": {
+          "default": 0,
+          "title": "Written",
+          "type": "integer"
+        }
+      },
+      "title": "DiscoveryStats",
+      "type": "object"
+    },
+    "ReviewItem": {
+      "description": "A pair the deduper would not decide alone (similarity 0.75\u20130.92).",
+      "properties": {
+        "country": {
+          "title": "Country",
+          "type": "string"
+        },
+        "left": {
+          "title": "Left",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "right": {
+          "title": "Right",
+          "type": "string"
+        },
+        "similarity": {
+          "title": "Similarity",
+          "type": "number"
+        }
+      },
+      "required": [
+        "left",
+        "right",
+        "country",
+        "similarity",
+        "reason"
+      ],
+      "title": "ReviewItem",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "companies": {
+      "items": {
+        "$ref": "#/$defs/Company"
+      },
+      "title": "Companies",
+      "type": "array"
+    },
+    "idempotency_key": {
+      "title": "Idempotency Key",
+      "type": "string"
+    },
+    "job_id": {
+      "title": "Job Id",
+      "type": "string"
+    },
+    "plan": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Plan",
+      "type": "object"
+    },
+    "replayed": {
+      "default": false,
+      "title": "Replayed",
+      "type": "boolean"
+    },
+    "review_queue": {
+      "items": {
+        "$ref": "#/$defs/ReviewItem"
+      },
+      "title": "Review Queue",
+      "type": "array"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/CompanySource"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "stats": {
+      "$ref": "#/$defs/DiscoveryStats"
+    },
+    "status": {
+      "enum": [
+        "queued",
+        "running",
+        "completed",
+        "partial",
+        "failed"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "job_id",
+    "idempotency_key",
+    "status",
+    "plan",
+    "companies",
+    "sources",
+    "stats"
+  ],
+  "title": "DiscoveryOutput",
+  "type": "object"
+}

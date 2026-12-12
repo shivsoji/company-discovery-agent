@@ -1,0 +1,137 @@
+{
+  "$defs": {
+    "ICPCriteria": {
+      "additionalProperties": false,
+      "description": "The Ideal Customer Profile as entered on GO-02.",
+      "properties": {
+        "countries": {
+          "description": "ISO 3166-1 alpha-2",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Countries",
+          "type": "array"
+        },
+        "employee_bands": {
+          "items": {
+            "enum": [
+              "1-10",
+              "11-50",
+              "51-200",
+              "201-500",
+              "501-1000",
+              "1001-5000",
+              "5001+"
+            ],
+            "type": "string"
+          },
+          "title": "Employee Bands",
+          "type": "array"
+        },
+        "founded_after": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "exclusive",
+          "title": "Founded After"
+        },
+        "founded_before": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "exclusive",
+          "title": "Founded Before"
+        },
+        "industries": {
+          "description": "industry ids",
+          "items": {
+            "type": "string"
+          },
+          "title": "Industries",
+          "type": "array"
+        },
+        "keywords": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Keywords",
+          "type": "array"
+        },
+        "revenue_bands": {
+          "items": {
+            "enum": [
+              "<1M",
+              "1M-10M",
+              "10M-50M",
+              "50M-250M",
+              "250M+"
+            ],
+            "type": "string"
+          },
+          "title": "Revenue Bands",
+          "type": "array"
+        },
+        "states_or_cities": {
+          "items": {
+            "type": "string"
+          },
+          "title": "States Or Cities",
+          "type": "array"
+        }
+      },
+      "required": [
+        "countries"
+      ],
+      "title": "ICPCriteria",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "criteria": {
+      "$ref": "#/$defs/ICPCriteria"
+    },
+    "idempotency_key": {
+      "maxLength": 128,
+      "minLength": 8,
+      "title": "Idempotency Key",
+      "type": "string"
+    },
+    "max_results": {
+      "default": 500,
+      "maximum": 500,
+      "minimum": 1,
+      "title": "Max Results",
+      "type": "integer"
+    },
+    "sources": {
+      "description": "connector codes, licence-checked",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Sources",
+      "type": "array"
+    }
+  },
+  "required": [
+    "criteria",
+    "sources",
+    "idempotency_key"
+  ],
+  "title": "DiscoveryInput",
+  "type": "object"
+}

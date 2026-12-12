@@ -1,0 +1,16 @@
+node_modules
+.next
+__pycache__
+*.pyc
+.venv
+.env
+.env.local
+.pytest_cache
+.ruff_cache
+next-env.d.ts
+.data
+*.sqlite
+.coverage
+.DS_Store
+*.egg-info
+.ruff_cache

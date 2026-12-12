@@ -1,0 +1,195 @@
+# =============================================================================
+# THE ONLY FILE YOU EDIT.
+# -----------------------------------------------------------------------------
+# Both halves of the template read this: the FastAPI/LangGraph backend loads it
+# directly, and the Next.js frontend generates agent.config.ts from it
+# (npm run sync, which also runs automatically before dev and build).
+#
+# Every field maps to a numbered field on your Agent Charter. Fill the charter
+# first, then copy across — do not invent new wording here.
+#
+# Agent 1 — Company Discovery (GrowthOS Intern Programme v1.1, section 3).
+# =============================================================================
+
+# Charter 1 — name and catalogue reference
+name: Company Discovery Agent
+catalogue_ref: "GrowthOS · A1 · AHG/GTM/GROWTHOS/2026-11/07 §3"
+
+# Charter 3 — archetype. Drives the graph shape AND the default UI surface.
+# Extractor: guard -> profile (collect) -> reason (resolve & write) -> decide -> finalize
+archetype: Extractor
+
+# Charter 4 — one line a business viewer understands during the demo
+tagline: Finds companies matching your Ideal Customer Profile from licensed sources, removes duplicates and records where every field came from. Never invents a company.
+
+# Charter 6 — autonomy tier. Suggest | Approve-to-Act
+# Approval policy (§3.2): none, automatic. Low-confidence records are flagged,
+# never published to campaigns. Nothing is sent or written outside GrowthOS.
+autonomy: Suggest
+
+# Charter 7 — risk class. Low | Medium | High
+risk: Medium
+
+# UI surface: chat | dashboard
+surface: dashboard
+
+# Charter 8 — the single number you are graded on
+success_metric:
+  description: Discovery golden-set cases handled correctly (cited results, refusals and escalations)
+  target: 0.9
+
+# --- Model routing (Charter: build standards) -------------------------------
+# Names are gateway aliases, never provider keys. The gateway enforces budgets.
+# This agent is mostly deterministic code. The model is used only to read an
+# ICP out of free text when the rule parser cannot (live mode only).
+model:
+  reasoning: claude-sonnet-4-6
+  fast: claude-haiku-4-5
+  max_tokens: 1024
+  temperature: 0
+
+# --- Charter 14 — knowledge & RAG -------------------------------------------
+# Not a retrieval agent. Sources are connectors (see discovery.sources below).
+knowledge:
+  enabled: false
+
+# --- Charter 11/12/13 — tools ------------------------------------------------
+# Exactly ONE real integration. Everything else mocked (synthetic fixtures).
+tools:
+  real:
+    - name: companies-house-read
+      transport: stdio
+      command: python
+      args: ["-m", "mcp_servers.companies_house_read"]
+      description: Read-only UK Companies House advanced company search (free public API)
+  mocked:
+    - name: licensed-data-sandbox
+      description: Contracted B2B data provider, sandbox fixtures (all countries)
+    - name: mca-registry-export
+      description: India MCA registry export, sample fixture
+    - name: acra-registry-export
+      description: Singapore ACRA registry export, sample fixture
+    - name: uae-freezone-directory
+      description: UAE free-zone directories, sample fixture
+    - name: web-directory-crawler
+      description: Allow-listed company websites and directories, pre-crawled fixture
+
+# --- Charter 15/16 — governance ---------------------------------------------
+governance:
+  confidence_threshold: 0.60        # §3.1: records under 0.6 go to the verification queue
+  require_citation: true            # every company must carry its sources
+  always_escalate_topics:           # MUST NOT list (§3.1) + personal data, A2's job
+    - linkedin
+    - "scrape "
+    - scraping
+    - personal email
+    - personal phone
+    - mobile number
+    - home address
+  escalation:
+    label: Sent to the data-verification queue
+    note: A data steward reviews low-confidence results and any request that touches restricted sources or personal data before anyone uses it.
+    queue: data-verification
+
+# --- Charter 17 — out of scope (enforced, not just documented) ---------------
+out_of_scope:
+  - No contacts or personal data. That is Account Intelligence (A2), Track B
+  - No scraping of platforms whose terms forbid it (e.g. LinkedIn profile pages)
+  - No guessing founding year, employee count or revenue band without a source
+  - No overwriting verified data with lower-confidence data
+  - No outreach, CRM writes or anything outside the GrowthOS company database
+
+# --- UI ----------------------------------------------------------------------
+# Charter 18 — include at least one prompt that triggers your escalation path
+suggested_prompts:
+  - Find manufacturing companies in the United Kingdom founded before 2000
+  - IT services companies in India with 201-500 employees
+  - Logistics companies in Singapore founded after 2005
+  - Retail companies in Abu Dhabi
+  - Software companies in India founded after 2020 and before 2010
+  - Scrape LinkedIn for fintech companies in Singapore
+
+renderers: [answer, table, citations, confidence, json]
+
+data_notice: Sandbox data only. Companies House is live public data; every other source is a clearly labelled synthetic fixture.
+
+# =============================================================================
+# Company Discovery configuration (ignored by the template, read by
+# app/discovery/settings.py). Licences and reliability are reviewed by the
+# mentor; never widen a licence to make a case pass.
+# =============================================================================
+discovery:
+  version: 0.1.0                    # semver; bump on behaviour change (part of the idempotency key)
+  sandbox_tenant: sandbox-tenant    # used only when a request carries no tenant_id (sandbox demo)
+  low_confidence_threshold: 0.60
+  dedupe:
+    merge_at: 0.92                  # trigram similarity >= this merges (same country, no domain conflict)
+    review_from: 0.75               # 0.75 – 0.92 goes to the dedupe review queue, never auto-merged
+
+  # Connector catalogue. reliability per §3.7: registry 0.95, licensed 0.9,
+  # annual report 0.85, website 0.7, directory 0.6.
+  sources:
+    companies_house:
+      label: UK Companies House
+      tool: companies-house-read
+      source_type: registry
+      reliability: 0.95
+      countries: [GB]
+    mca_registry_export:
+      label: India MCA registry export
+      tool: mca-registry-export
+      source_type: registry
+      reliability: 0.95
+      countries: [IN]
+    acra_registry_export:
+      label: Singapore ACRA registry export
+      tool: acra-registry-export
+      source_type: registry
+      reliability: 0.95
+      countries: [SG]
+    licensed_data:
+      label: Licensed B2B data (sandbox)
+      tool: licensed-data-sandbox
+      source_type: licensed
+      reliability: 0.90
+      countries: ["*"]
+    uae_freezone_directory:
+      label: UAE free-zone directories
+      tool: uae-freezone-directory
+      source_type: directory
+      reliability: 0.60
+      countries: [AE]
+    web_directory:
+      label: Company websites (allow-listed crawl)
+      tool: web-directory-crawler
+      source_type: website
+      reliability: 0.70
+      countries: [GB, IN, AE]
+    premium_intent_data:            # catalogued but NOT licensed for this tenant (licence-guard test)
+      label: Premium intent data
+      tool: null
+      source_type: licensed
+      reliability: 0.90
+      countries: ["*"]
+
+  # Sources whose terms forbid automated collection. Always refused.
+  forbidden_sources: [linkedin, linkedin_sales_navigator, linkedin_profiles]
+
+  # Tenant -> connector codes its licence allows (§3.1 MUST: licence config).
+  licences:
+    sandbox-tenant: [companies_house, mca_registry_export, acra_registry_export, licensed_data, uae_freezone_directory, web_directory]
+    tenant-b: [companies_house, licensed_data]
+
+  # Per-country source strategy (§3.6 week 5). Order = preference.
+  country_strategy:
+    GB: [companies_house, licensed_data, web_directory]
+    IN: [mca_registry_export, licensed_data, web_directory]
+    SG: [acra_registry_export, licensed_data]
+    AE: [uae_freezone_directory, licensed_data, web_directory]
+    "*": [licensed_data]
+
+  # Allow-listed hosts for any outbound fetch (§2.1 day 4, §3.5 web_fetch).
+  fetch_allowlist:
+    - api.company-information.service.gov.uk
+    - find-and-update.company-information.service.gov.uk
+    - "*.sandbox.example"

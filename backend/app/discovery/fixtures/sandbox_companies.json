@@ -1,0 +1,995 @@
+{
+  "_notice": "SYNTHETIC SANDBOX FIXTURES. Every company here is invented for the GrowthOS intern programme. Domains use the reserved .example TLD. Never use in production.",
+  "companies_house_items": [
+    {
+      "kind": "search-results#company",
+      "company_name": "BRIGHTFORGE PRECISION ENGINEERING LIMITED",
+      "company_number": "01234567",
+      "company_status": "active",
+      "company_type": "ltd",
+      "date_of_creation": "1987-03-12",
+      "registered_office_address": {
+        "locality": "London",
+        "postal_code": "EC1V 2NX",
+        "country": "United Kingdom"
+      },
+      "sic_codes": [
+        "25620"
+      ]
+    },
+    {
+      "kind": "search-results#company",
+      "company_name": "KESTREL LOGISTICS LIMITED",
+      "company_number": "06543210",
+      "company_status": "active",
+      "company_type": "ltd",
+      "date_of_creation": "2009-06-01",
+      "registered_office_address": {
+        "locality": "Manchester",
+        "postal_code": "M1 3BE",
+        "country": "United Kingdom"
+      },
+      "sic_codes": [
+        "49410"
+      ]
+    },
+    {
+      "kind": "search-results#company",
+      "company_name": "KESTREL LOGISTICS SCOTLAND LTD",
+      "company_number": "SC412345",
+      "company_status": "active",
+      "company_type": "ltd",
+      "date_of_creation": "2012-02-14",
+      "registered_office_address": {
+        "locality": "Glasgow",
+        "postal_code": "G2 1DY",
+        "country": "United Kingdom"
+      },
+      "sic_codes": [
+        "52103"
+      ]
+    },
+    {
+      "kind": "search-results#company",
+      "company_name": "HALDEN MEDICAL DEVICES PLC",
+      "company_number": "02987654",
+      "company_status": "active",
+      "company_type": "plc",
+      "date_of_creation": "1996-09-30",
+      "registered_office_address": {
+        "locality": "Leeds",
+        "postal_code": "LS1 4AP",
+        "country": "United Kingdom"
+      },
+      "sic_codes": [
+        "32500"
+      ]
+    },
+    {
+      "kind": "search-results#company",
+      "company_name": "CORRAN FOODS LIMITED",
+      "company_number": "00987123",
+      "company_status": "active",
+      "company_type": "ltd",
+      "date_of_creation": "1972-01-18",
+      "registered_office_address": {
+        "locality": "Birmingham",
+        "postal_code": "B3 2PW",
+        "country": "United Kingdom"
+      },
+      "sic_codes": [
+        "10890"
+      ]
+    },
+    {
+      "kind": "search-results#company",
+      "company_name": "ASHBY & LOWE RETAIL LIMITED",
+      "company_number": "04561237",
+      "company_status": "active",
+      "company_type": "ltd",
+      "date_of_creation": "2003-05-22",
+      "registered_office_address": {
+        "locality": "Bristol",
+        "postal_code": "BS1 5TR",
+        "country": "United Kingdom"
+      },
+      "sic_codes": [
+        "47190"
+      ]
+    },
+    {
+      "kind": "search-results#company",
+      "company_name": "QUILLON SOFTWARE LTD",
+      "company_number": "11234567",
+      "company_status": "active",
+      "company_type": "ltd",
+      "date_of_creation": "2018-02-02",
+      "registered_office_address": {
+        "locality": "Cambridge",
+        "postal_code": "CB2 1TN",
+        "country": "United Kingdom"
+      },
+      "sic_codes": [
+        "62012"
+      ]
+    },
+    {
+      "kind": "search-results#company",
+      "company_name": "PEMBERTON STEEL FABRICATIONS LIMITED",
+      "company_number": "00456789",
+      "company_status": "active",
+      "company_type": "ltd",
+      "date_of_creation": "1958-07-07",
+      "registered_office_address": {
+        "locality": "Sheffield",
+        "postal_code": "S1 2HE",
+        "country": "United Kingdom"
+      },
+      "sic_codes": [
+        "25110"
+      ]
+    },
+    {
+      "kind": "search-results#company",
+      "company_name": "TIDEWATER FREIGHT SERVICES LIMITED",
+      "company_number": "03789456",
+      "company_status": "active",
+      "company_type": "ltd",
+      "date_of_creation": "1999-04-15",
+      "registered_office_address": {
+        "locality": "Southampton",
+        "postal_code": "SO14 3TL",
+        "country": "United Kingdom"
+      },
+      "sic_codes": [
+        "52290"
+      ]
+    },
+    {
+      "kind": "search-results#company",
+      "company_name": "LARCHFIELD FINTECH LTD",
+      "company_number": "10456123",
+      "company_status": "active",
+      "company_type": "ltd",
+      "date_of_creation": "2016-11-08",
+      "registered_office_address": {
+        "locality": "London",
+        "postal_code": "EC2A 4NE",
+        "country": "United Kingdom"
+      },
+      "sic_codes": [
+        "64999"
+      ]
+    },
+    {
+      "kind": "search-results#company",
+      "company_name": "NORTHWIND ANALYTICS LTD",
+      "company_number": "09123456",
+      "company_status": "active",
+      "company_type": "ltd",
+      "date_of_creation": "2014-08-19",
+      "registered_office_address": {
+        "locality": "London",
+        "postal_code": "N1 9GU",
+        "country": "United Kingdom"
+      },
+      "sic_codes": [
+        "62012"
+      ]
+    },
+    {
+      "kind": "search-results#company",
+      "company_name": "MERROW PLASTICS LIMITED",
+      "company_number": "04123789",
+      "company_status": "active",
+      "company_type": "ltd",
+      "date_of_creation": "2001-10-03",
+      "registered_office_address": {
+        "locality": "Leicester",
+        "postal_code": "LE1 6RP",
+        "country": "United Kingdom"
+      },
+      "sic_codes": [
+        "22290"
+      ]
+    },
+    {
+      "kind": "search-results#company",
+      "company_name": "OAKHURST HEALTH PARTNERS LTD",
+      "company_number": "07654321",
+      "company_status": "active",
+      "company_type": "ltd",
+      "date_of_creation": "2011-03-27",
+      "registered_office_address": {
+        "locality": "London",
+        "postal_code": "W1G 9PF",
+        "country": "United Kingdom"
+      },
+      "sic_codes": [
+        "86900"
+      ]
+    },
+    {
+      "kind": "search-results#company",
+      "company_name": "ELDON COACHWORKS LIMITED",
+      "company_number": "00334455",
+      "company_status": "dissolved",
+      "company_type": "ltd",
+      "date_of_creation": "1964-12-01",
+      "registered_office_address": {
+        "locality": "Birmingham",
+        "postal_code": "B5 4BU",
+        "country": "United Kingdom"
+      },
+      "sic_codes": [
+        "29320"
+      ]
+    }
+  ],
+  "mca_registry_export": [
+    {
+      "cin": "U29130PN1994PTC078123",
+      "company_name": "SAHYADRI AUTO COMPONENTS PRIVATE LIMITED",
+      "date_of_incorporation": "1994-05-17",
+      "registered_office_city": "Pune",
+      "principal_activity": "manufacturing",
+      "company_status": "Active",
+      "export_date": "2026-11-20T09:00:00Z"
+    },
+    {
+      "cin": "U72200KA2006PTC040011",
+      "company_name": "KAVERI INFOTECH SOLUTIONS PRIVATE LIMITED",
+      "date_of_incorporation": "2006-08-21",
+      "registered_office_city": "Bangalore",
+      "principal_activity": "it services",
+      "company_status": "Active",
+      "export_date": "2026-11-20T09:00:00Z"
+    },
+    {
+      "cin": "U72900TN2014PTC095432",
+      "company_name": "KAVERI INFOTECH SERVICES PRIVATE LIMITED",
+      "date_of_incorporation": "2014-01-09",
+      "registered_office_city": "Chennai",
+      "principal_activity": "it services",
+      "company_status": "Active",
+      "export_date": "2026-11-20T09:00:00Z"
+    },
+    {
+      "cin": "U63090TN2011PTC081234",
+      "company_name": "TRANQUEBAR LOGISTICS PRIVATE LIMITED",
+      "date_of_incorporation": "2011-06-30",
+      "registered_office_city": "Chennai",
+      "principal_activity": "logistics",
+      "company_status": "Active",
+      "export_date": "2026-11-20T09:00:00Z"
+    },
+    {
+      "cin": "L24230TG1989PLC010987",
+      "company_name": "DECCAN PHARMA LABS LIMITED",
+      "date_of_incorporation": "1989-02-11",
+      "registered_office_city": "Hyderabad",
+      "principal_activity": "pharmaceuticals",
+      "company_status": "Active",
+      "export_date": "2026-11-20T09:00:00Z"
+    },
+    {
+      "cin": "U17111TZ1979PTC000876",
+      "company_name": "VRIKSHA TEXTILES PRIVATE LIMITED",
+      "date_of_incorporation": "1979-11-05",
+      "registered_office_city": "Coimbatore",
+      "principal_activity": "textiles",
+      "company_status": "Active",
+      "export_date": "2026-11-20T09:00:00Z"
+    },
+    {
+      "cin": "U72200KA2015PTC082345",
+      "company_name": "INDUS CLOUDWORKS PRIVATE LIMITED",
+      "date_of_incorporation": "2015-03-16",
+      "registered_office_city": "Bengaluru",
+      "principal_activity": "software",
+      "company_status": "Active",
+      "export_date": "2026-11-20T09:00:00Z"
+    },
+    {
+      "cin": "U52100KL2008PTC022334",
+      "company_name": "MALABAR RETAIL VENTURES PRIVATE LIMITED",
+      "date_of_incorporation": "2008-07-01",
+      "registered_office_city": "Cochin",
+      "principal_activity": "retail",
+      "company_status": "Active",
+      "export_date": "2026-11-20T09:00:00Z"
+    },
+    {
+      "cin": "L27100GJ1968PLC001543",
+      "company_name": "NARMADA STEEL CASTINGS LIMITED",
+      "date_of_incorporation": "1968-04-25",
+      "registered_office_city": "Ahmedabad",
+      "principal_activity": "manufacturing",
+      "company_status": "Active",
+      "export_date": "2026-11-20T09:00:00Z"
+    },
+    {
+      "cin": "U65999HR2017PTC071122",
+      "company_name": "YAMUNA FINTECH PRIVATE LIMITED",
+      "date_of_incorporation": "2017-09-12",
+      "registered_office_city": "Gurgaon",
+      "principal_activity": "fintech",
+      "company_status": "Active",
+      "export_date": "2026-11-20T09:00:00Z"
+    },
+    {
+      "cin": "U29220TN2002PTC048765",
+      "company_name": "COROMANDEL PRECISION TOOLS PRIVATE LIMITED",
+      "date_of_incorporation": "2002-12-02",
+      "registered_office_city": "Chennai",
+      "principal_activity": "manufacturing",
+      "company_status": "Active",
+      "export_date": "2026-11-20T09:00:00Z"
+    },
+    {
+      "cin": "U72200RJ2010PTC031234",
+      "company_name": "ARAVALLI IT SERVICES PRIVATE LIMITED",
+      "date_of_incorporation": "2010-10-10",
+      "registered_office_city": "Jaipur",
+      "principal_activity": "it services",
+      "company_status": "Active",
+      "export_date": "2026-11-20T09:00:00Z"
+    },
+    {
+      "cin": "U63010MH2013PTC245678",
+      "company_name": "KONKAN COLD CHAIN PRIVATE LIMITED",
+      "date_of_incorporation": "2013-02-28",
+      "registered_office_city": "Mumbai",
+      "principal_activity": "cold chain",
+      "company_status": "Active",
+      "export_date": "2026-11-20T09:00:00Z"
+    }
+  ],
+  "acra_registry_export": [
+    {
+      "uen": "200712345K",
+      "entity_name": "MERLION FREIGHT PTE. LTD.",
+      "registration_date": "2007-04-03",
+      "primary_activity": "freight",
+      "entity_status": "Live",
+      "export_date": "2026-11-20T09:00:00Z"
+    },
+    {
+      "uen": "201209876M",
+      "entity_name": "STRAITS DATA SYSTEMS PTE. LTD.",
+      "registration_date": "2012-10-22",
+      "primary_activity": "software",
+      "entity_status": "Live",
+      "export_date": "2026-11-20T09:00:00Z"
+    },
+    {
+      "uen": "199801234D",
+      "entity_name": "TANJONG PRECISION PTE. LTD.",
+      "registration_date": "1998-06-14",
+      "primary_activity": "manufacturing",
+      "entity_status": "Live",
+      "export_date": "2026-11-20T09:00:00Z"
+    },
+    {
+      "uen": "201534567R",
+      "entity_name": "ORCHID HEALTH PTE. LTD.",
+      "registration_date": "2015-01-30",
+      "primary_activity": "healthcare",
+      "entity_status": "Live",
+      "export_date": "2026-11-20T09:00:00Z"
+    },
+    {
+      "uen": "201923456W",
+      "entity_name": "RAFFLES LEDGER PTE. LTD.",
+      "registration_date": "2019-05-05",
+      "primary_activity": "fintech",
+      "entity_status": "Live",
+      "export_date": "2026-11-20T09:00:00Z"
+    },
+    {
+      "uen": "200109876C",
+      "entity_name": "KALLANG MARINE LOGISTICS PTE. LTD.",
+      "registration_date": "2001-08-08",
+      "primary_activity": "logistics",
+      "entity_status": "Live",
+      "export_date": "2026-11-20T09:00:00Z"
+    },
+    {
+      "uen": "201011223H",
+      "entity_name": "SENTOSA RETAIL GROUP PTE. LTD.",
+      "registration_date": "2010-03-19",
+      "primary_activity": "retail",
+      "entity_status": "Live",
+      "export_date": "2026-11-20T09:00:00Z"
+    }
+  ],
+  "uae_freezone_directory": [
+    {
+      "licence_no": "DMCC-104552",
+      "trade_name": "Falcon Gate Trading FZE",
+      "free_zone": "DMCC",
+      "emirate": "Dubai",
+      "activity": "trading",
+      "established": "2012",
+      "staff": "51-200",
+      "website": "falcon-gate.example",
+      "listed_at": "2026-11-20T09:00:00Z"
+    },
+    {
+      "licence_no": "DHCC-220871",
+      "trade_name": "Dune Health Clinics FZ-LLC",
+      "free_zone": "DHCC",
+      "emirate": "Dubai",
+      "activity": "healthcare",
+      "established": "2016",
+      "staff": "51-200",
+      "website": "dunehealth.example",
+      "listed_at": "2026-11-20T09:00:00Z"
+    },
+    {
+      "licence_no": "JAFZA-087766",
+      "trade_name": "Gulfstream Logistics FZCO",
+      "free_zone": "JAFZA",
+      "emirate": "Dubai",
+      "activity": "logistics",
+      "established": "2008",
+      "staff": "201-500",
+      "website": "gulfstream-logistics.example",
+      "listed_at": "2026-11-20T09:00:00Z"
+    },
+    {
+      "licence_no": "ADGM-009912",
+      "trade_name": "Saadiyat Software FZ-LLC",
+      "free_zone": "ADGM",
+      "emirate": "Abu Dhabi",
+      "activity": "software",
+      "established": "2019",
+      "staff": "11-50",
+      "website": "saadiyat-software.example",
+      "listed_at": "2026-11-20T09:00:00Z"
+    },
+    {
+      "licence_no": "ADGM-004471",
+      "trade_name": "Corniche Retail Trading LLC",
+      "free_zone": "ADGM",
+      "emirate": "Abu Dhabi",
+      "activity": "retail",
+      "established": "2005",
+      "staff": "11-50",
+      "website": "corniche-retail.example",
+      "listed_at": "2026-11-20T09:00:00Z"
+    }
+  ],
+  "licensed_data": [
+    {
+      "provider_id": "LD-GB-0001",
+      "company": "Brightforge Precision Engineering Ltd",
+      "website": "https://www.brightforge-precision.example",
+      "hq_country": "United Kingdom",
+      "hq_city": "London",
+      "industry": "manufacturing",
+      "founded": "1987",
+      "employee_range": "201-500",
+      "revenue_range": "10M-50M",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-GB-0002",
+      "company": "Kestrel Logistics Ltd",
+      "website": "kestrel-logistics.example",
+      "hq_country": "UK",
+      "hq_city": "Manchester",
+      "industry": "logistics",
+      "founded": "2009",
+      "employee_range": "51-200",
+      "revenue_range": "1M-10M",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-GB-0003",
+      "company": "Halden Medical Devices plc",
+      "website": "halden-medical.example",
+      "hq_country": "UK",
+      "hq_city": "Leeds",
+      "industry": "healthcare",
+      "founded": "1996",
+      "employee_range": "501-1000",
+      "revenue_range": "50M-250M",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-GB-0004",
+      "company": "Corran Foods Ltd",
+      "website": "corranfoods.example",
+      "hq_country": "UK",
+      "hq_city": "Birmingham",
+      "industry": "manufacturing",
+      "founded": "1972",
+      "employee_range": "1001-5000",
+      "revenue_range": "50M-250M",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-GB-0005",
+      "company": "Ashby and Lowe Retail Ltd",
+      "website": "ashbylowe.example",
+      "hq_country": "UK",
+      "hq_city": "Bristol",
+      "industry": "retail",
+      "founded": "2003",
+      "employee_range": "201-500",
+      "revenue_range": "10M-50M",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-GB-0006",
+      "company": "Quillon Software Limited",
+      "website": "quillon.example",
+      "hq_country": "UK",
+      "hq_city": "Cambridge",
+      "industry": "software",
+      "founded": "2018",
+      "employee_range": "11-50",
+      "revenue_range": "1M-10M",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-GB-0007",
+      "company": "Tidewater Freight Services Ltd",
+      "website": "tidewater-freight.example",
+      "hq_country": "UK",
+      "hq_city": "Southampton",
+      "industry": "logistics",
+      "founded": "1999",
+      "employee_range": "201-500",
+      "revenue_range": "10M-50M",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-GB-0008",
+      "company": "Larchfield Fintech Ltd",
+      "website": "larchfield.example",
+      "hq_country": "UK",
+      "hq_city": "London",
+      "industry": "fintech",
+      "founded": "2016",
+      "employee_range": "51-200",
+      "revenue_range": "1M-10M",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-GB-0009",
+      "company": "Northwind Analytics Ltd",
+      "website": "northwind-analytics.example",
+      "hq_country": "UK",
+      "hq_city": "London",
+      "industry": "software",
+      "founded": "2014",
+      "employee_range": "51-200",
+      "revenue_range": "1M-10M",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-GB-0010",
+      "company": "Merrow Plastics Ltd",
+      "website": "merrowplastics.example",
+      "hq_country": "UK",
+      "hq_city": "Leicester",
+      "industry": "manufacturing",
+      "founded": "2001",
+      "employee_range": "51-200",
+      "revenue_range": "1M-10M",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-IN-0001",
+      "company": "Sahyadri Auto Components Pvt Ltd",
+      "website": "sahyadri-auto.example",
+      "hq_country": "India",
+      "hq_city": "Pune",
+      "industry": "manufacturing",
+      "founded": "1994",
+      "employee_range": "501-1000",
+      "revenue_range": "50M-250M",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-IN-0002",
+      "company": "Kaveri Infotech Solutions Pvt. Ltd.",
+      "website": "kaveri-infotech.example",
+      "hq_country": "India",
+      "hq_city": "Bengaluru",
+      "industry": "it services",
+      "founded": "2006",
+      "employee_range": "201-500",
+      "revenue_range": "10M-50M",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-IN-0003",
+      "company": "Kaveri Infotech Services Pvt Ltd",
+      "website": "kaveriinfotechservices.example",
+      "hq_country": "India",
+      "hq_city": "Chennai",
+      "industry": "it services",
+      "founded": "2014",
+      "employee_range": "51-200",
+      "revenue_range": "1M-10M",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-IN-0004",
+      "company": "Tranquebar Logistics Pvt Ltd",
+      "website": "tranquebar.example",
+      "hq_country": "India",
+      "hq_city": "Chennai",
+      "industry": "logistics",
+      "founded": "2011",
+      "employee_range": "51-200",
+      "revenue_range": "1M-10M",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-IN-0005",
+      "company": "Deccan Pharma Labs Ltd",
+      "website": "deccanpharma.example",
+      "hq_country": "India",
+      "hq_city": "Hyderabad",
+      "industry": "healthcare",
+      "founded": "1989",
+      "employee_range": "1001-5000",
+      "revenue_range": "250M+",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-IN-0006",
+      "company": "Vriksha Textiles Pvt Ltd",
+      "website": "vriksha.example",
+      "hq_country": "India",
+      "hq_city": "Coimbatore",
+      "industry": "manufacturing",
+      "founded": "1979",
+      "employee_range": "201-500",
+      "revenue_range": "10M-50M",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-IN-0007",
+      "company": "Indus Cloudworks Pvt Ltd",
+      "website": "induscloudworks.example",
+      "hq_country": "India",
+      "hq_city": "Bengaluru",
+      "industry": "software",
+      "founded": "2015",
+      "employee_range": "51-200",
+      "revenue_range": "1M-10M",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-IN-0008",
+      "company": "Malabar Retail Ventures Pvt Ltd",
+      "website": "malabarretail.example",
+      "hq_country": "India",
+      "hq_city": "Kochi",
+      "industry": "retail",
+      "founded": "2008",
+      "employee_range": "201-500",
+      "revenue_range": "10M-50M",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-IN-0009",
+      "company": "Narmada Steel Castings Ltd",
+      "website": "narmadasteel.example",
+      "hq_country": "India",
+      "hq_city": "Ahmedabad",
+      "industry": "manufacturing",
+      "founded": "1968",
+      "employee_range": "1001-5000",
+      "revenue_range": "50M-250M",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-IN-0010",
+      "company": "Yamuna Fintech Pvt Ltd",
+      "website": "yamunafintech.example",
+      "hq_country": "India",
+      "hq_city": "Gurugram",
+      "industry": "fintech",
+      "founded": "2017",
+      "employee_range": "51-200",
+      "revenue_range": "1M-10M",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-IN-0011",
+      "company": "Coromandel Precision Tools Pvt Ltd",
+      "website": "coromandeltools.example",
+      "hq_country": "India",
+      "hq_city": "Chennai",
+      "industry": "manufacturing",
+      "founded": "2002",
+      "employee_range": "201-500",
+      "revenue_range": "10M-50M",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-IN-0012",
+      "company": "Aravalli IT Services Pvt Ltd",
+      "website": "aravalli-it.example",
+      "hq_country": "India",
+      "hq_city": "Jaipur",
+      "industry": "it services",
+      "founded": "2010",
+      "employee_range": "201-500",
+      "revenue_range": "10M-50M",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-IN-0013",
+      "company": "Konkan Cold Chain Pvt Ltd",
+      "website": "konkancoldchain.example",
+      "hq_country": "India",
+      "hq_city": "Mumbai",
+      "industry": "logistics",
+      "founded": "2013",
+      "employee_range": "201-500",
+      "revenue_range": "10M-50M",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-SG-0001",
+      "company": "Merlion Freight Pte Ltd",
+      "website": "merlionfreight.example",
+      "hq_country": "Singapore",
+      "hq_city": "Singapore",
+      "industry": "logistics",
+      "founded": "2007",
+      "employee_range": "51-200",
+      "revenue_range": "10M-50M",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-SG-0002",
+      "company": "Straits Data Systems Pte Ltd",
+      "website": "straitsdata.example",
+      "hq_country": "Singapore",
+      "hq_city": "Singapore",
+      "industry": "software",
+      "founded": "2012",
+      "employee_range": "51-200",
+      "revenue_range": "1M-10M",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-SG-0003",
+      "company": "Tanjong Precision Pte Ltd",
+      "website": "tanjongprecision.example",
+      "hq_country": "Singapore",
+      "hq_city": "Singapore",
+      "industry": "manufacturing",
+      "founded": "1998",
+      "employee_range": "201-500",
+      "revenue_range": "10M-50M",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-SG-0004",
+      "company": "Orchid Health Pte Ltd",
+      "website": "orchidhealth.example",
+      "hq_country": "Singapore",
+      "hq_city": "Singapore",
+      "industry": "healthcare",
+      "founded": "2015",
+      "employee_range": "11-50",
+      "revenue_range": "1M-10M",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-SG-0005",
+      "company": "Raffles Ledger Pte Ltd",
+      "website": "raffles-ledger.example",
+      "hq_country": "Singapore",
+      "hq_city": "Singapore",
+      "industry": "fintech",
+      "founded": "2019",
+      "employee_range": "11-50",
+      "revenue_range": "<1M",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-SG-0006",
+      "company": "Kallang Marine Logistics Pte Ltd",
+      "website": "kallangmarine.example",
+      "hq_country": "Singapore",
+      "hq_city": "Singapore",
+      "industry": "logistics",
+      "founded": "2001",
+      "employee_range": "201-500",
+      "revenue_range": "10M-50M",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-SG-0007",
+      "company": "Sentosa Retail Group Pte Ltd",
+      "website": "sentosaretail.example",
+      "hq_country": "Singapore",
+      "hq_city": "Singapore",
+      "industry": "retail",
+      "founded": "2010",
+      "employee_range": "201-500",
+      "revenue_range": "10M-50M",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-AE-0001",
+      "company": "Falcon Gate Trading FZE",
+      "website": "falcon-gate.example",
+      "hq_country": "UAE",
+      "hq_city": "Dubai",
+      "industry": "retail",
+      "founded": "2012",
+      "employee_range": "51-200",
+      "revenue_range": "10M-50M",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-AE-0002",
+      "company": "Dune Health Clinics FZ LLC",
+      "website": "dunehealth.example",
+      "hq_country": "UAE",
+      "hq_city": "Dubai",
+      "industry": "healthcare",
+      "founded": "2016",
+      "employee_range": "51-200",
+      "revenue_range": "10M-50M",
+      "as_of": "2026-11-20T09:00:00Z"
+    },
+    {
+      "provider_id": "LD-AE-0003",
+      "company": "Gulfstream Logistics FZCO",
+      "website": "gulfstream-logistics.example",
+      "hq_country": "UAE",
+      "hq_city": "Dubai",
+      "industry": "logistics",
+      "founded": "2008",
+      "employee_range": "201-500",
+      "revenue_range": "10M-50M",
+      "as_of": "2026-11-20T09:00:00Z"
+    }
+  ],
+  "web_directory": [
+    {
+      "url": "https://web-crawl.sandbox.example/snapshot/brightforge-precision.example/about",
+      "site": "https://www.brightforge-precision.example/",
+      "title": "Brightforge Precision Engineering",
+      "country": "United Kingdom",
+      "city": "London",
+      "category": "manufacturing",
+      "employees_text": "about 250 staff",
+      "founded_text": null,
+      "crawled_at": "2026-11-20T09:00:00Z"
+    },
+    {
+      "url": "https://web-crawl.sandbox.example/snapshot/northwind-analytics.example/about",
+      "site": "https://www.northwind-analytics.example/",
+      "title": "Northwind Analytics",
+      "country": "United Kingdom",
+      "city": "London",
+      "category": "software",
+      "employees_text": "51-200",
+      "founded_text": null,
+      "crawled_at": "2026-11-20T09:00:00Z"
+    },
+    {
+      "url": "https://web-crawl.sandbox.example/snapshot/halden-medical.example/about",
+      "site": "https://www.halden-medical.example/",
+      "title": "Halden Medical Devices",
+      "country": "United Kingdom",
+      "city": "Leeds",
+      "category": "healthcare",
+      "employees_text": "201-500",
+      "founded_text": null,
+      "crawled_at": "2026-11-20T09:00:00Z"
+    },
+    {
+      "url": "https://web-crawl.sandbox.example/snapshot/pemberton-steel.example/about",
+      "site": "https://www.pemberton-steel.example/",
+      "title": "Pemberton Steel Fabrication",
+      "country": "United Kingdom",
+      "city": "Sheffield",
+      "category": "manufacturing",
+      "employees_text": "51-200",
+      "founded_text": null,
+      "crawled_at": "2026-11-20T09:00:00Z"
+    },
+    {
+      "url": "https://web-crawl.sandbox.example/snapshot/glenmore-brewers.example/about",
+      "site": "https://www.glenmore-brewers.example/",
+      "title": "Glenmore Craft Brewers",
+      "country": "United Kingdom",
+      "city": "Edinburgh",
+      "category": "manufacturing",
+      "employees_text": "11-50",
+      "founded_text": "Est. 2015",
+      "crawled_at": "2026-11-20T09:00:00Z"
+    },
+    {
+      "url": "https://web-crawl.sandbox.example/snapshot/sahyadri-auto.example/about",
+      "site": "https://www.sahyadri-auto.example/",
+      "title": "Sahyadri Auto Components",
+      "country": "India",
+      "city": "Pune",
+      "category": "manufacturing",
+      "employees_text": "501-1000",
+      "founded_text": null,
+      "crawled_at": "2026-11-20T09:00:00Z"
+    },
+    {
+      "url": "https://web-crawl.sandbox.example/snapshot/kaveri-infotech.example/about",
+      "site": "https://www.kaveri-infotech.example/",
+      "title": "Kaveri Infotech Solutions",
+      "country": "India",
+      "city": "Bengaluru",
+      "category": "it services",
+      "employees_text": "350 employees",
+      "founded_text": null,
+      "crawled_at": "2026-11-20T09:00:00Z"
+    },
+    {
+      "url": "https://web-crawl.sandbox.example/snapshot/induscloudworks.example/about",
+      "site": "https://www.induscloudworks.example/",
+      "title": "Indus Cloudworks",
+      "country": "India",
+      "city": "Bengaluru",
+      "category": "software",
+      "employees_text": null,
+      "founded_text": null,
+      "crawled_at": "2026-11-20T09:00:00Z"
+    },
+    {
+      "url": "https://web-crawl.sandbox.example/snapshot/aravalli-it.example/about",
+      "site": "https://www.aravalli-it.example/",
+      "title": "Aravalli IT Services",
+      "country": "India",
+      "city": "Jaipur",
+      "category": "it services",
+      "employees_text": "180 employees",
+      "founded_text": null,
+      "crawled_at": "2026-11-20T09:00:00Z"
+    },
+    {
+      "url": "https://web-crawl.sandbox.example/snapshot/corniche-retail.example/about",
+      "site": "https://www.corniche-retail.example/",
+      "title": "Corniche Retail Trading",
+      "country": "UAE",
+      "city": "Abu Dhabi",
+      "category": "retail",
+      "employees_text": "120 employees",
+      "founded_text": "Founded 2011",
+      "crawled_at": "2026-11-20T09:00:00Z"
+    },
+    {
+      "url": "https://web-crawl.sandbox.example/snapshot/gulfstream-logistics.example/about",
+      "site": "https://www.gulfstream-logistics.example/",
+      "title": "Gulfstream Logistics",
+      "country": "UAE",
+      "city": "Dubai",
+      "category": "logistics",
+      "employees_text": "201-500",
+      "founded_text": null,
+      "crawled_at": "2026-11-20T09:00:00Z"
+    },
+    {
+      "url": "https://web-crawl.sandbox.example/snapshot/oakhurst-health.example/about",
+      "site": "https://www.oakhurst-health.example/",
+      "title": "Oakhurst Health Partnership",
+      "country": "United Kingdom",
+      "city": "London",
+      "category": "healthcare",
+      "employees_text": "51-200",
+      "founded_text": null,
+      "crawled_at": "2026-11-20T09:00:00Z"
+    }
+  ]
+}
